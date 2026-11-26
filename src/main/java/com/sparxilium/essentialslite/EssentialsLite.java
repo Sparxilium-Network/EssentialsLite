@@ -1,35 +1,32 @@
 package com.sparxilium.essentialslite;
 
-import com.mojang.brigadier.Command;
-import io.papermc.paper.command.brigadier.Commands;
+import com.sparxilium.essentialslite.module.ModuleManager;
+import com.sparxilium.essentialslite.module.hello.HelloModule;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import java.util.List;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class EssentialsLite extends JavaPlugin {
 
+    private ModuleManager modules;
+
     @Override
     public void onEnable() {
-        getLogger().info("Hello, world! EssentialsLite enabled.");
+        saveDefaultConfig();
 
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            event.registrar().register(
-                Commands.literal("hello")
-                    .executes(ctx -> {
-                        String name = ctx.getSource().getSender().getName();
-                        ctx.getSource().getSender().sendMessage(
-                            Component.text("Hello, " + name + "!", NamedTextColor.GREEN));
-                        return Command.SINGLE_SUCCESS;
-                    })
-                    .build(),
-                "Say hello"
-            );
-        });
+        modules = new ModuleManager(this, List.of(
+            new HelloModule()
+        ));
+        modules.enableConfigured();
+
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
+            event -> modules.registerCommands(event.registrar()));
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("Goodbye, world! EssentialsLite disabled.");
+        if (modules != null) {
+            modules.disableAll();
+        }
     }
 }

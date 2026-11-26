@@ -4,3 +4,13 @@ main: com.sparxilium.essentialslite.EssentialsLite
 description: Lightweight essentials for Folia
 api-version: '26.2'
 folia-supported: true
+
+permissions:
+  essentialslite.*:
+    description: Grants all EssentialsLite permissions
+    default: op
+    children:
+      essentialslite.hello: true
+  essentialslite.hello:
+    description: Allows /hello (hello module)
+    default: true

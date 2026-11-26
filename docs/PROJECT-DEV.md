@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-11-26 ｜ 基於 commit：`a3139cb`
+> 最後修改：2026-11-26 ｜ 基於 commit：`aeea7a3`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -11,7 +11,21 @@
 ## 專案結構
 - `pom.xml`：Maven 建置；`src/main/resources` 開啟 resource filtering，`${project.version}` 會帶入版本號。
 - `src/main/resources/paper-plugin.yml`：Paper plugin 描述檔。
-- `src/main/java/com/sparxilium/essentialslite/EssentialsLite.java`：主類別；指令透過 `LifecycleEvents.COMMANDS` 以 Brigadier 註冊。
+- `src/main/resources/config.yml`：預設設定，所有模組 `enabled: false`。
+- `src/main/java/com/sparxilium/essentialslite/EssentialsLite.java`：主類別；建立 `ModuleManager`，並在 `LifecycleEvents.COMMANDS` 交給它註冊指令。
+- `module/Module.java`：模組介面（`id`、`enable`、`registerCommands`、`disable`）。
+- `module/ModuleManager.java`：讀 `modules.<id>.enabled`，只啟用設為 true 的模組，只替它們註冊指令。
+- `module/<id>/`：各模組，例如 `module/hello/HelloModule.java`。
+
+## 新增模組
+1. 在 `module/<id>/` 建立實作 `Module` 的類別，`id()` 回傳 config 用的名稱。
+2. 在 `EssentialsLite#onEnable` 的模組清單加上它。
+3. 在 `config.yml` 的 `modules:` 加上 `<id>: enabled: false`（預設一律停用）。
+4. 指令用 `.requires(src -> src.getSender().hasPermission(...))` 檢查權限，權限名稱 `essentialslite.<功能>`。
+5. 在 `paper-plugin.yml` 宣告權限，並加進 `essentialslite.*` 的 `children`。
+6. 更新 README 的模組表。
+
+改 config 要重啟伺服器才生效（Folia 不支援 plugin reload）。
 
 ## 測試環境
 - 測試伺服器由 ABMPT MCP 管理，instance 名稱 `essentialslite`。

@@ -1,0 +1,9 @@
+# EssentialsLite
+# All modules are disabled by default.
+# Set a module's "enabled" to true and restart the server to load it and register its commands.
+# 所有模組預設停用；把 enabled 改成 true 並重新啟動伺服器，才會載入該模組並註冊指令。
+
+modules:
+  # /hello - sample module (permission: essentialslite.hello)
+  hello:
+    enabled: false
