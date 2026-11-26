@@ -1,0 +1,6 @@
+name: EssentialsLite
+version: '${project.version}'
+main: com.sparxilium.essentialslite.EssentialsLite
+description: Lightweight essentials for Folia
+api-version: '26.2'
+folia-supported: true

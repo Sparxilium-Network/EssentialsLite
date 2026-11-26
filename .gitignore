@@ -1,0 +1,18 @@
+# Agent 專屬目錄（不納入版控）
+.claude/
+.codex/
+.gemini/
+
+# 本地設定與參考檔（含 token、DB 帳密）
+.mcp.json
+reference-only/
+.env
+
+# 建置輸出
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
