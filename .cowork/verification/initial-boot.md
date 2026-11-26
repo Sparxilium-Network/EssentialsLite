@@ -8,3 +8,9 @@
   - FreedomChat：1.7.8 只支援 protocol 775（26.1）；已換成 1.7.9（api-version 26.2），啟用時不再出現 protocol 警告（2026-11-26）。
   - LuckPerms 5.5.71 在 Java 25 / Folia 26.2：內建 bytebuddy 產生事件類別失敗（`NoClassDefFoundError: ...TypeDescription$Generic$AnnotationReader$ForWildcardUpperBoundType`），每次玩家登入的 `PlayerLoginEvent`、`PlayerJoinEvent` 都拋錯；玩家仍可進服。推測需更新 LuckPerms，未確認。
 - 兩個 bot 同時連線時，bot2 第一次卡在 connecting（伺服器無連線紀錄），使用者在 /mcp 重連後正常。
+
+## 移除 ABMBT-UUID-Convert 後（2026-11-26 13:25）
+- 使用者要求移除 ABMBT-UUID-Convert（jar 有備份在 ABMPT）。重開後 EssLite_1 登入，LuckPerms 沒有任何 WARN/ERROR，只有 Folia 的 `HorriblePlayerLoginEventHack` 提示（INFO）。
+- EssLite_1 的 UUID 與移除前相同（`29b8f39a-…`，離線 UUID）。
+- 不能就此斷定 ABMBT 是原因：13:21 那次開機（ABMBT 還在）開機階段也沒錯，只是當時沒有玩家登入。要確認需重新裝回 ABMBT 並讓 bot 登入一次對照。
+- bot2 在伺服器重開後又卡在 connecting（伺服器無連線紀錄），需使用者在 /mcp 重連。
