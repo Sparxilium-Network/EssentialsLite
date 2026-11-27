@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-11-26 ｜ 基於 commit：`aeea7a3`
+> 最後修改：2026-11-27 ｜ 基於 commit：`52b5585`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -29,6 +29,6 @@
 
 ## 測試環境
 - 測試伺服器由 ABMPT MCP 管理，instance 名稱 `essentialslite`。
-- 一起部署的插件：ViaVersion、ViaBackwards（讓 1.21.11 測試 bot 連線）、LuckPerms、VaultUnlocked、FreedomChat、NextEco。
+- 一起部署的插件：ViaVersion、ViaBackwards（讓測試 bot 的舊版客戶端連線）、LuckPerms、VaultUnlocked、FreedomChat、NextEco。
 - 插件只要支援 SQL，一律使用 MySQL（帳號在本機 `reference-only/.env`，不進版控），各插件以 table prefix 區分。
-- 測試 bot 使用 `yuniko-software/minecraft-mcp-server`，帳號 `EssLite_1`、`EssLite_2`；只支援離線登入，因此測試伺服器設定 `online-mode=false`。
+- 測試 bot 使用 ABMPT-TestDummy MCP（`.mcp.json` 的 `testdummy`），用 `bot-create` 建立 `EssLite_1`、`EssLite_2`；只支援離線登入，因此測試伺服器設定 `online-mode=false`。可讀到系統訊息，指令回覆與權限都能直接驗證。
