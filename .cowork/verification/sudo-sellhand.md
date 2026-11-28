@@ -26,4 +26,13 @@
 | 10 個鑽石 `/sell hand 20` | 「你手上只有 10 個。」 |
 | 沒有經濟系統時 `/sell hand 2` | 「目前沒有可用的經濟系統，無法出售。」，物品沒有被扣（7 個仍在） |
 
-**未驗證：成功賣出與存錢。** NextEco 沒有註冊到 VaultUnlocked（`vault-info` 顯示 Economy Legacy/Modern 都是 None），需要 NextEco 支援 VaultUnlocked 後再測。
+### 成功賣出（2026-11-28，換上支援 VaultUnlocked 的新版 NextEco 後）
+`vault-info` 顯示 Economy Legacy/Modern 都是 `NextEco [NextEco]`。起始餘額 $825.00。
+
+| 情境 | 結果 | 餘額 |
+|------|------|------|
+| 5 個鑽石 `/sell hand 2` | 「已賣出 2 個 Diamond，獲得 $200.00。」 | $1025.00 |
+| 剩 3 個 `/sell hand` | 「已賣出 3 個 Diamond，獲得 $300.00。」 | — |
+| 自訂名稱「測試鐵錠」×4 `/sell hand` | 「已賣出 4 個 Iron Ingot，獲得 $40.00。」（照原價 10） | $1365.00 |
+
+賣完背包為空，log 沒有錯誤。新版 NextEco 權限全部預設 false，bot 查餘額要先給 `nexteco.balance`（測完已收回）。

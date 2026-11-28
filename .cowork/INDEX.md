@@ -6,5 +6,5 @@
 | `decisions/test-server.md` | essentialslite 測試 instance 設定、部署插件、SQL 一律用 .env MySQL | abmpt, instance, online-mode, secure-profile, mysql, plugins |
 | `decisions/module-system.md` | 模組化：預設全停用，config 啟用才載入與註冊指令；改設定需重啟 | module, config, enabled, commands, permission |
 | `verification/module-hello.md` | Hello 模組停用／啟用的測試結果 | module, hello, config, console |
-| `verification/sudo-sellhand.md` | sudo（含 *、exempt）與 sellHand 各情境測試；成功賣出因 NextEco 未接 VaultUnlocked 未驗證 | sudo, sell, worth, vault, economy |
+| `verification/sudo-sellhand.md` | sudo（含 *、exempt）與 sellHand 各情境測試，含透過 NextEco（VaultUnlocked）成功賣出與入帳 | sudo, sell, worth, vault, economy |
 | `verification/initial-boot.md` | 測試伺服器驗證：HelloWorld、NextEco 轉帳、FreedomChat、LuckPerms MySQL | boot, log, pay, freedomchat, luckperms, mysql |
