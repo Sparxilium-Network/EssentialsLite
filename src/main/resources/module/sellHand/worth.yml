@@ -1,0 +1,14 @@
+# sellHand module - unit prices for /sell hand
+# 每個物品的單價（1 個的價格）。key 是物品 ID，例如 diamond 或 minecraft:diamond。
+# 沒有列在這裡的物品不能出售。
+# 附魔、有耐久損耗或帶其他特殊資料的物品不能出售；有自訂名稱的物品照原物品價格計算。
+# 修改後需重新啟動伺服器才會生效。
+
+cobblestone: 0.5
+dirt: 0.5
+oak_log: 2.0
+wheat: 1.0
+iron_ingot: 10.0
+gold_ingot: 20.0
+diamond: 100.0
+emerald: 50.0

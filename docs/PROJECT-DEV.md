@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-11-27 ｜ 基於 commit：`52b5585`
+> 最後修改：2026-11-28 ｜ 基於 commit：`8be7863`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -15,7 +15,17 @@
 - `src/main/java/com/sparxilium/essentialslite/EssentialsLite.java`：主類別；建立 `ModuleManager`，並在 `LifecycleEvents.COMMANDS` 交給它註冊指令。
 - `module/Module.java`：模組介面（`id`、`enable`、`registerCommands`、`disable`）。
 - `module/ModuleManager.java`：讀 `modules.<id>.enabled`，只啟用設為 true 的模組，只替它們註冊指令。
-- `module/<id>/`：各模組，例如 `module/hello/HelloModule.java`。
+- `module/<id>/`：各模組，例如 `module/hello/HelloModule.java`、`module/sudo/SudoModule.java`、`module/sellhand/`。
+- 模組自己的設定檔放在 jar 的 `src/main/resources/module/<模組>/`，模組啟用時才複製到資料夾（例如 `module/sellHand/worth.yml`）。
+- 啟動時會把新版本加入的模組 key 補進使用者的 config.yml（`copyDefaults`），新模組一樣預設停用。
+
+## 相依
+- VaultUnlockedAPI `2.20`（`provided`，repo `https://repo.codemc.io/repository/creatorfromhell/`）。`paper-plugin.yml` 以選用相依宣告 `Vault`。
+- 只有 sellHand 用到；Vault 相關類別只放在 `VaultPayout`，沒裝 VaultUnlocked 時不會被載入。
+
+## Folia 執行緒
+- sudo：目標玩家的指令／發言排到目標的 `EntityScheduler`。
+- sellHand：在玩家的 `EntityScheduler` 扣物品 → `AsyncScheduler` 存錢 → 回玩家的 `EntityScheduler` 回報或退回物品。
 
 ## 新增模組
 1. 在 `module/<id>/` 建立實作 `Module` 的類別，`id()` 回傳 config 用的名稱。

@@ -5,12 +5,36 @@ description: Lightweight essentials for Folia
 api-version: '26.2'
 folia-supported: true
 
+dependencies:
+  server:
+    # VaultUnlocked (plugin name "Vault") - needed only by the sellHand module
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
 permissions:
   essentialslite.*:
     description: Grants all EssentialsLite permissions
     default: op
     children:
       essentialslite.hello: true
+      essentialslite.sudo: true
+      essentialslite.sudo.all: true
+      essentialslite.sudo.exempt: true
+      essentialslite.sell.hand: true
   essentialslite.hello:
     description: Allows /hello (hello module)
+    default: true
+  essentialslite.sudo:
+    description: Allows /sudo <player> (sudo module)
+    default: op
+  essentialslite.sudo.all:
+    description: Allows /sudo * (all online players)
+    default: op
+  essentialslite.sudo.exempt:
+    description: Cannot be targeted by /sudo
+    default: op
+  essentialslite.sell.hand:
+    description: Allows /sell hand (sellHand module)
     default: true
