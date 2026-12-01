@@ -1,7 +1,13 @@
 package com.sparxilium.essentialslite;
 
 import com.sparxilium.essentialslite.module.ModuleManager;
+import com.sparxilium.essentialslite.module.burn.BurnModule;
+import com.sparxilium.essentialslite.module.feed.FeedModule;
+import com.sparxilium.essentialslite.module.heal.HealModule;
 import com.sparxilium.essentialslite.module.hello.HelloModule;
+import com.sparxilium.essentialslite.module.ice.IceModule;
+import com.sparxilium.essentialslite.module.lightning.LightningModule;
+import com.sparxilium.essentialslite.module.nuke.NukeModule;
 import com.sparxilium.essentialslite.module.sellhand.SellHandModule;
 import com.sparxilium.essentialslite.module.sudo.SudoModule;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -22,7 +28,13 @@ public final class EssentialsLite extends JavaPlugin {
         modules = new ModuleManager(this, List.of(
             new HelloModule(),
             new SudoModule(),
-            new SellHandModule()
+            new SellHandModule(),
+            new LightningModule(),
+            new NukeModule(),
+            new BurnModule(),
+            new IceModule(),
+            new HealModule(),
+            new FeedModule()
         ));
         modules.enableConfigured();
 

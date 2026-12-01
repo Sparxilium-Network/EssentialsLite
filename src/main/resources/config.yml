@@ -17,3 +17,30 @@ modules:
   # requires VaultUnlocked + an economy plugin; permission: essentialslite.sell.hand
   sellHand:
     enabled: false
+
+  # /lightning - strike the block you look at; /lightning <player> - strike a player
+  # permissions: essentialslite.lightning, essentialslite.lightning.others
+  lightning:
+    enabled: false
+
+  # /nuke <player|*> - drop TNT on players; this TNT never breaks blocks
+  # permission: essentialslite.nuke
+  nuke:
+    enabled: false
+
+  # /burn <player> <seconds> - set a player on fire (permission: essentialslite.burn)
+  burn:
+    enabled: false
+
+  # /ice [player] - freeze a player (permissions: essentialslite.ice, essentialslite.ice.others)
+  ice:
+    enabled: false
+
+  # /heal [player] - restore health and hunger, remove fire and harmful effects
+  # permissions: essentialslite.heal, essentialslite.heal.others
+  heal:
+    enabled: false
+
+  # /feed [player] - fill hunger (permissions: essentialslite.feed, essentialslite.feed.others)
+  feed:
+    enabled: false

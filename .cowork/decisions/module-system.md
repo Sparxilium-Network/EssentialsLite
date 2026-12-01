@@ -14,3 +14,8 @@
 - sellHand 規則（使用者指定）：只做 `/sell hand`；自訂名稱可賣、照原價；附魔與耐久損耗不可賣。另外 lore、內容物等其他特殊資料也不可賣（防刷錢，預設做法）。
 - sudo 支援 `*`（使用者要求），需 `essentialslite.sudo.all`；跳過執行者與有 `sudo.exempt` 的玩家。
 - 訊息暫時寫死繁體中文。
+- 2026-12-01 新增 lightning、nuke、burn、ice、heal、feed，各自一個模組（使用者要求）。行為參考 EssentialsX；以下為預設做法，待使用者確認：
+  - 權限全部預設 OP；對別人使用要 `.others`（burn、nuke 本來就是對別人，沒有 `.others`）。
+  - `/nuke` 必須指定 `<玩家>` 或 `*`（EssentialsX 不帶參數就是全部玩家，這裡改成必須明確指定）。nuke 的 TNT 不破壞方塊、展示框、畫（使用者要求），但會傷害生物。
+  - `/heal` 只移除負面效果，保留正面效果（EssentialsX 會全部移除）。
+  - `/ice` 與 EssentialsX 相同：凍結值設到最大，幾秒後自然消退。

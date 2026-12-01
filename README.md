@@ -1,6 +1,6 @@
 # EssentialsLite
 
-> 最後修改：2026-11-28 ｜ 基於 commit：`8be7863`
+> 最後修改：2026-12-01 ｜ 基於 commit：`574b5c5`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 
@@ -31,8 +31,15 @@ modules:
 | `sudo` | `/sudo * <指令或 c:訊息>` | `essentialslite.sudo.all` | OP | 對所有在線玩家執行（跳過自己與受保護的玩家） |
 | `sudo` | — | `essentialslite.sudo.exempt` | OP | 有此權限的玩家不能被 sudo |
 | `sellHand` | `/sell hand [數量]` | `essentialslite.sell.hand` | 所有人 | 賣出主手物品，價格見 `module/sellHand/worth.yml` |
+| `lightning` | `/lightning` | `essentialslite.lightning` | OP | 在看著的方塊（100 格內）落下閃電 |
+| `lightning` | `/lightning <玩家>` | `essentialslite.lightning.others` | OP | 用閃電擊中玩家 |
+| `nuke` | `/nuke <玩家>`、`/nuke *` | `essentialslite.nuke` | OP | 在玩家上方投下 5×5 的 TNT；這些 TNT **不會破壞方塊**（也不會打掉展示框、畫），但會傷害生物 |
+| `burn` | `/burn <玩家> <秒數>` | `essentialslite.burn` | OP | 讓玩家燃燒（1～3600 秒） |
+| `ice` | `/ice [玩家]` | `essentialslite.ice`、`essentialslite.ice.others` | OP | 讓玩家結凍（像卡在細雪裡，幾秒後自然解除） |
+| `heal` | `/heal [玩家]` | `essentialslite.heal`、`essentialslite.heal.others` | OP | 補滿血量與飽食度、滅火、解除結凍、移除負面效果（保留正面效果） |
+| `feed` | `/feed [玩家]` | `essentialslite.feed`、`essentialslite.feed.others` | OP | 補滿飽食度 |
 
-`essentialslite.*` 包含全部權限，預設給 OP。
+`essentialslite.*` 包含全部權限，預設給 OP。指令後面的 `[玩家]` 是對別人使用，需要對應的 `.others` 權限；主控台使用時必須指定玩家。
 
 ### sellHand
 - 需要 [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlockedAPI) 與一個有註冊到 VaultUnlocked 的經濟插件；沒有 VaultUnlocked 時模組不會啟用。

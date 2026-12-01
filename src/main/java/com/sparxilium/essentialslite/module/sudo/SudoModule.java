@@ -5,11 +5,11 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.sparxilium.essentialslite.EssentialsLite;
 import com.sparxilium.essentialslite.module.Module;
+import com.sparxilium.essentialslite.module.PlayerArgs;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -53,15 +53,7 @@ public final class SudoModule implements Module {
                         .executes(ctx -> executeAll(ctx.getSource().getSender(),
                             Action.parse(StringArgumentType.getString(ctx, "action"))))))
                 .then(Commands.argument("target", StringArgumentType.word())
-                    .suggests((ctx, builder) -> {
-                        String remaining = builder.getRemainingLowerCase();
-                        for (Player player : Bukkit.getOnlinePlayers()) {
-                            if (player.getName().toLowerCase(Locale.ROOT).startsWith(remaining)) {
-                                builder.suggest(player.getName());
-                            }
-                        }
-                        return builder.buildFuture();
-                    })
+                    .suggests(PlayerArgs.onlinePlayers())
                     .then(Commands.argument("action", StringArgumentType.greedyString())
                         .executes(this::execute)))
                 .build(),

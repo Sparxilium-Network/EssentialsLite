@@ -23,6 +23,16 @@ permissions:
       essentialslite.sudo.all: true
       essentialslite.sudo.exempt: true
       essentialslite.sell.hand: true
+      essentialslite.lightning: true
+      essentialslite.lightning.others: true
+      essentialslite.nuke: true
+      essentialslite.burn: true
+      essentialslite.ice: true
+      essentialslite.ice.others: true
+      essentialslite.heal: true
+      essentialslite.heal.others: true
+      essentialslite.feed: true
+      essentialslite.feed.others: true
   essentialslite.hello:
     description: Allows /hello (hello module)
     default: true
@@ -38,3 +48,33 @@ permissions:
   essentialslite.sell.hand:
     description: Allows /sell hand (sellHand module)
     default: true
+  essentialslite.lightning:
+    description: Allows /lightning (lightning module)
+    default: op
+  essentialslite.lightning.others:
+    description: Allows /lightning <player>
+    default: op
+  essentialslite.nuke:
+    description: Allows /nuke <player|*> (nuke module)
+    default: op
+  essentialslite.burn:
+    description: Allows /burn (burn module)
+    default: op
+  essentialslite.ice:
+    description: Allows /ice (ice module)
+    default: op
+  essentialslite.ice.others:
+    description: Allows /ice <player>
+    default: op
+  essentialslite.heal:
+    description: Allows /heal (heal module)
+    default: op
+  essentialslite.heal.others:
+    description: Allows /heal <player>
+    default: op
+  essentialslite.feed:
+    description: Allows /feed (feed module)
+    default: op
+  essentialslite.feed.others:
+    description: Allows /feed <player>
+    default: op

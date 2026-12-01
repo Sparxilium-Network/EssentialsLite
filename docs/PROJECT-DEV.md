@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-11-28 ｜ 基於 commit：`8be7863`
+> 最後修改：2026-12-01 ｜ 基於 commit：`574b5c5`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -15,6 +15,8 @@
 - `src/main/java/com/sparxilium/essentialslite/EssentialsLite.java`：主類別；建立 `ModuleManager`，並在 `LifecycleEvents.COMMANDS` 交給它註冊指令。
 - `module/Module.java`：模組介面（`id`、`enable`、`registerCommands`、`disable`）。
 - `module/ModuleManager.java`：讀 `modules.<id>.enabled`，只啟用設為 true 的模組，只替它們註冊指令。
+- `module/PlayerArgs.java`：玩家名稱參數的補全與查詢（找不到時回報）。
+- `module/PlayerActionModule.java`：`/<指令> [玩家]` 類模組的基底（heal、feed、ice），自動處理 `.others` 權限、主控台、離線與死亡。
 - `module/<id>/`：各模組，例如 `module/hello/HelloModule.java`、`module/sudo/SudoModule.java`、`module/sellhand/`。
 - 模組自己的設定檔放在 jar 的 `src/main/resources/module/<模組>/`，模組啟用時才複製到資料夾（例如 `module/sellHand/worth.yml`）。
 - 啟動時會把新版本加入的模組 key 補進使用者的 config.yml（`copyDefaults`），新模組一樣預設停用。
@@ -26,6 +28,9 @@
 ## Folia 執行緒
 - sudo：目標玩家的指令／發言排到目標的 `EntityScheduler`。
 - sellHand：在玩家的 `EntityScheduler` 扣物品 → `AsyncScheduler` 存錢 → 回玩家的 `EntityScheduler` 回報或退回物品。
+- heal／feed／ice／burn／lightning <玩家>：在目標玩家的 `EntityScheduler` 上修改狀態。
+- lightning（看著的方塊）與 nuke：落點可能在別的 region，用 `RegionScheduler` 依落點位置執行。
+- nuke 的 TNT 帶 PDC 標記 `essentialslite:nuke`；`EntityExplodeEvent` 清空 `blockList()`，`HangingBreakByEntityEvent` 取消，所以不破壞方塊、展示框與畫。
 
 ## 新增模組
 1. 在 `module/<id>/` 建立實作 `Module` 的類別，`id()` 回傳 config 用的名稱。
@@ -42,3 +47,4 @@
 - 一起部署的插件：ViaVersion、ViaBackwards（讓測試 bot 的舊版客戶端連線）、LuckPerms、VaultUnlocked、FreedomChat、NextEco。
 - 插件只要支援 SQL，一律使用 MySQL（帳號在本機 `reference-only/.env`，不進版控），各插件以 table prefix 區分。
 - 測試 bot 使用 ABMPT-TestDummy MCP（`.mcp.json` 的 `testdummy`），用 `bot-create` 建立 `EssLite_1`、`EssLite_2`；只支援離線登入，因此測試伺服器設定 `online-mode=false`。可讀到系統訊息，指令回覆與權限都能直接驗證。
+- Folia 的主控台不能跑 `clone`、`execute if block` 等跨 region 指令，而且 `effect clear` 不論成功與否都回報 Removed。要檢查世界或玩家狀態時，暫時給 bot 對應的 `minecraft.command.*` 權限，讓 bot 自己執行（例如 `execute if entity @a[nbt=...]`、`fill ... replace air` 看填了幾格）。
