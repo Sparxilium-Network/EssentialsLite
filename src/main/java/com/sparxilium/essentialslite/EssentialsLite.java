@@ -1,10 +1,10 @@
 package com.sparxilium.essentialslite;
 
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.ModuleManager;
 import com.sparxilium.essentialslite.module.burn.BurnModule;
 import com.sparxilium.essentialslite.module.feed.FeedModule;
 import com.sparxilium.essentialslite.module.heal.HealModule;
-import com.sparxilium.essentialslite.module.hello.HelloModule;
 import com.sparxilium.essentialslite.module.ice.IceModule;
 import com.sparxilium.essentialslite.module.lightning.LightningModule;
 import com.sparxilium.essentialslite.module.nuke.NukeModule;
@@ -25,8 +25,9 @@ public final class EssentialsLite extends JavaPlugin {
         getConfig().options().copyDefaults(true);
         saveConfig();
 
+        Messages.init(this);
+
         modules = new ModuleManager(this, List.of(
-            new HelloModule(),
             new SudoModule(),
             new SellHandModule(),
             new LightningModule(),

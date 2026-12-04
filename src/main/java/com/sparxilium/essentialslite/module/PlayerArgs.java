@@ -1,10 +1,9 @@
 package com.sparxilium.essentialslite.module;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.sparxilium.essentialslite.i18n.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Locale;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -32,7 +31,7 @@ public final class PlayerArgs {
     public static Player find(CommandSender sender, String name) {
         Player player = Bukkit.getPlayerExact(name);
         if (player == null) {
-            sender.sendMessage(Component.text("找不到在線玩家：" + name, NamedTextColor.RED));
+            Messages.send(sender, "player-not-found", name);
         }
         return player;
     }
@@ -42,7 +41,7 @@ public final class PlayerArgs {
         if (sender instanceof Player player) {
             return player;
         }
-        sender.sendMessage(Component.text("主控台請指定玩家。", NamedTextColor.RED));
+        Messages.send(sender, "console-needs-player");
         return null;
     }
 }

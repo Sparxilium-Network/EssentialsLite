@@ -21,16 +21,6 @@ public final class HealModule extends PlayerActionModule {
     }
 
     @Override
-    protected String verb() {
-        return "治療";
-    }
-
-    @Override
-    protected String targetMessage() {
-        return "你已被治療。";
-    }
-
-    @Override
     protected void apply(Player target) {
         AttributeInstance maxHealth = target.getAttribute(Attribute.MAX_HEALTH);
         target.setHealth(maxHealth != null ? maxHealth.getValue() : 20.0);

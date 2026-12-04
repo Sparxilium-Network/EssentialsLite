@@ -39,14 +39,14 @@ final class VaultPayout implements Payout {
     public Result deposit(UUID player, BigDecimal amount) {
         Economy economy = economy();
         if (economy == null) {
-            return Result.fail("沒有可用的經濟系統");
+            return Result.failKey("sell.error-no-economy");
         }
         try {
             EconomyResponse response = economy.deposit(pluginName, player, amount);
             return response.transactionSuccess() ? Result.ok() : Result.fail(response.errorMessage);
         } catch (RuntimeException e) {
             logger.log(Level.SEVERE, "Economy deposit failed for " + player, e);
-            return Result.fail("經濟系統發生錯誤");
+            return Result.failKey("sell.error-economy");
         }
     }
 

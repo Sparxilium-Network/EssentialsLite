@@ -17,16 +17,6 @@ public final class FeedModule extends PlayerActionModule {
     }
 
     @Override
-    protected String verb() {
-        return "餵飽";
-    }
-
-    @Override
-    protected String targetMessage() {
-        return "你已被餵飽。";
-    }
-
-    @Override
     protected void apply(Player target) {
         target.setFoodLevel(20);
         target.setSaturation(10f);

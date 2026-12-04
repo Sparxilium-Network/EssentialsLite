@@ -4,13 +4,13 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.Module;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import java.io.File;
 import java.math.BigDecimal;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -74,7 +74,7 @@ public final class SellHandModule implements Module {
 
     private int sell(CommandContext<CommandSourceStack> ctx, Integer requested) {
         if (!(ctx.getSource().getSender() instanceof Player player)) {
-            ctx.getSource().getSender().sendMessage(Component.text("只有玩家可以使用這個指令。", NamedTextColor.RED));
+            Messages.send(ctx.getSource().getSender(), "players-only");
             return 0;
         }
         // Folia: inventory changes must happen on the player's own region thread.
@@ -85,32 +85,32 @@ public final class SellHandModule implements Module {
     private void sellOnPlayerThread(Player player, Integer requested) {
         ItemStack hand = player.getInventory().getItemInMainHand();
         if (hand.isEmpty()) {
-            error(player, "你手上沒有物品。");
+            Messages.send(player, "sell.empty-hand");
             return;
         }
 
         Material type = hand.getType();
         BigDecimal unitPrice = worth.price(type);
         if (unitPrice == null) {
-            error(player, "這個物品不能出售。");
+            Messages.send(player, "sell.not-sellable");
             return;
         }
 
         String refusal = refusal(hand);
         if (refusal != null) {
-            error(player, refusal);
+            Messages.send(player, refusal);
             return;
         }
 
         int held = hand.getAmount();
         int amount = requested == null ? held : requested;
         if (amount > held) {
-            error(player, "你手上只有 " + held + " 個。");
+            Messages.send(player, "sell.not-enough", held);
             return;
         }
 
         if (!payout.available()) {
-            error(player, "目前沒有可用的經濟系統，無法出售。");
+            Messages.send(player, "sell.no-economy");
             return;
         }
 
@@ -136,19 +136,21 @@ public final class SellHandModule implements Module {
 
     private void finish(Player player, ItemStack sold, BigDecimal total, Payout.Result result) {
         if (result.success()) {
-            player.sendMessage(Component.text("已賣出 " + sold.getAmount() + " 個 ", NamedTextColor.GREEN)
-                .append(Component.translatable(sold.getType()))
-                .append(Component.text("，獲得 " + payout.format(total) + "。")));
+            Messages.send(player, "sell.sold",
+                sold.getAmount(), Component.translatable(sold.getType()), payout.format(total));
             return;
         }
         player.getInventory().addItem(sold).values()
             .forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left));
-        error(player, "出售失敗：" + result.error() + "，物品已退回。");
+        Messages.send(player, "sell.failed",
+            result.errorKey() != null ? Messages.get(player, result.errorKey()) : result.error());
     }
 
     /**
      * Enchanted or damaged items cannot be sold. A custom name is allowed (sold at the normal
      * price); any other extra data (lore, contents, potion effects, ...) is refused.
+     *
+     * @return the message key explaining why, or null if the item may be sold
      */
     static String refusal(ItemStack item) {
         if (!item.hasItemMeta()) {
@@ -156,21 +158,17 @@ public final class SellHandModule implements Module {
         }
         ItemMeta meta = item.getItemMeta();
         if (meta.hasEnchants() || meta instanceof EnchantmentStorageMeta stored && stored.hasStoredEnchants()) {
-            return "附魔過的物品不能出售。";
+            return "sell.enchanted";
         }
         if (meta instanceof Damageable damageable && damageable.hasDamage()) {
-            return "有耐久損耗的物品不能出售。";
+            return "sell.damaged";
         }
         ItemStack plain = item.clone();
         plain.setAmount(1);
         plain.editMeta(m -> m.displayName(null));
         if (!plain.isSimilar(new ItemStack(item.getType()))) {
-            return "這個物品帶有特殊資料，不能出售。";
+            return "sell.special-data";
         }
         return null;
-    }
-
-    private static void error(Player player, String message) {
-        player.sendMessage(Component.text(message, NamedTextColor.RED));
     }
 }

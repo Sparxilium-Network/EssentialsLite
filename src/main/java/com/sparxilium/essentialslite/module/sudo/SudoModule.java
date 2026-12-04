@@ -4,14 +4,13 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.Module;
 import com.sparxilium.essentialslite.module.PlayerArgs;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import java.util.ArrayList;
 import java.util.List;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -66,29 +65,28 @@ public final class SudoModule implements Module {
         Action action = Action.parse(StringArgumentType.getString(ctx, "action"));
 
         if (action.text().isEmpty()) {
-            sender.sendMessage(Component.text("請輸入要執行的指令或訊息。", NamedTextColor.RED));
+            Messages.send(sender, "sudo.empty");
             return 0;
         }
 
-        Player player = Bukkit.getPlayerExact(target);
+        Player player = PlayerArgs.find(sender, target);
         if (player == null) {
-            sender.sendMessage(Component.text("找不到在線玩家：" + target, NamedTextColor.RED));
             return 0;
         }
         if (player.hasPermission(PERMISSION_EXEMPT)) {
-            sender.sendMessage(Component.text(player.getName() + " 受到保護，不能被 sudo。", NamedTextColor.RED));
+            Messages.send(sender, "sudo.exempt", player.getName());
             return 0;
         }
 
         run(player, action);
         plugin.getLogger().info(sender.getName() + " sudo " + player.getName() + ": " + action.describe());
-        sender.sendMessage(Component.text("已讓 " + player.getName() + " " + action.describe(), NamedTextColor.GREEN));
+        Messages.send(sender, action.chat() ? "sudo.chat" : "sudo.command", player.getName(), action.text());
         return Command.SINGLE_SUCCESS;
     }
 
     private int executeAll(CommandSender sender, Action action) {
         if (action.text().isEmpty()) {
-            sender.sendMessage(Component.text("請輸入要執行的指令或訊息。", NamedTextColor.RED));
+            Messages.send(sender, "sudo.empty");
             return 0;
         }
 
@@ -108,9 +106,10 @@ public final class SudoModule implements Module {
         targets.forEach(player -> run(player, action));
         plugin.getLogger().info(sender.getName() + " sudo * (" + targets.size() + " players): " + action.describe());
 
-        String skipped = exempt > 0 ? "（略過 " + exempt + " 位受保護的玩家）" : "";
-        sender.sendMessage(Component.text(
-            "已讓 " + targets.size() + " 位玩家 " + action.describe() + skipped, NamedTextColor.GREEN));
+        Messages.send(sender, action.chat() ? "sudo.all-chat" : "sudo.all-command", targets.size(), action.text());
+        if (exempt > 0) {
+            Messages.send(sender, "sudo.all-skipped", exempt);
+        }
         return targets.isEmpty() ? 0 : Command.SINGLE_SUCCESS;
     }
 
@@ -136,8 +135,9 @@ public final class SudoModule implements Module {
             return new Action(false, command);
         }
 
+        /** For the server log. */
         String describe() {
-            return chat ? "說：" + text : "執行：/" + text;
+            return chat ? "chat: " + text : "/" + text;
         }
     }
 }

@@ -3,13 +3,12 @@ package com.sparxilium.essentialslite.module.nuke;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.Module;
 import com.sparxilium.essentialslite.module.PlayerArgs;
 import io.papermc.paper.command.brigadier.Commands;
 import java.util.ArrayList;
 import java.util.List;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -77,7 +76,7 @@ public final class NukeModule implements Module, Listener {
                             return 0;
                         }
                         nuke(target);
-                        sender.sendMessage(Component.text("已對 " + target.getName() + " 投下核彈。", NamedTextColor.GREEN));
+                        Messages.send(sender, "nuke.done", target.getName());
                         return Command.SINGLE_SUCCESS;
                     }))
                 .build(),
@@ -87,7 +86,7 @@ public final class NukeModule implements Module, Listener {
     private int nukeAll(CommandSender sender) {
         List<Player> targets = new ArrayList<>(Bukkit.getOnlinePlayers());
         targets.forEach(this::nuke);
-        sender.sendMessage(Component.text("已對 " + targets.size() + " 位玩家投下核彈。", NamedTextColor.GREEN));
+        Messages.send(sender, "nuke.done-all", targets.size());
         return targets.isEmpty() ? 0 : Command.SINGLE_SUCCESS;
     }
 
@@ -106,7 +105,7 @@ public final class NukeModule implements Module, Listener {
                     }));
                 }
             }
-            target.sendMessage(Component.text("核彈來襲！", NamedTextColor.RED));
+            Messages.send(target, "nuke.incoming");
         }, null);
     }
 

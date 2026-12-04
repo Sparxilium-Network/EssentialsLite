@@ -12,13 +12,17 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    # EssentialsI18N - optional; when installed, messages follow each player's language
+    EssentialsI18N:
+      load: BEFORE
+      required: false
+      join-classpath: true
 
 permissions:
   essentialslite.*:
     description: Grants all EssentialsLite permissions
     default: op
     children:
-      essentialslite.hello: true
       essentialslite.sudo: true
       essentialslite.sudo.all: true
       essentialslite.sudo.exempt: true
@@ -33,9 +37,6 @@ permissions:
       essentialslite.heal.others: true
       essentialslite.feed: true
       essentialslite.feed.others: true
-  essentialslite.hello:
-    description: Allows /hello (hello module)
-    default: true
   essentialslite.sudo:
     description: Allows /sudo <player> (sudo module)
     default: op

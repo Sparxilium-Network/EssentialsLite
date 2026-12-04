@@ -1,14 +1,17 @@
 # EssentialsLite
 
-> 最後修改：2026-12-01 ｜ 基於 commit：`574b5c5`
+> 最後修改：2026-12-04 ｜ 基於 commit：`9015cfd`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 
 ## 建置
 
-需要 JDK 25 與 Maven：
+需要 JDK 25 與 Maven。EssentialsI18N API 不在公開的 Maven repo，第一次建置前要先在 EssentialsI18N 專案安裝到本機：
 
 ```
+cd <EssentialsI18N 專案>
+mvn -pl api -am install
+cd <EssentialsLite 專案>
 mvn package
 ```
 
@@ -20,13 +23,12 @@ mvn package
 
 ```yaml
 modules:
-  hello:
+  heal:
     enabled: true
 ```
 
 | 模組 | 指令 | 權限 | 預設權限 | 說明 |
 |------|------|------|---------|------|
-| `hello` | `/hello` | `essentialslite.hello` | 所有人 | 回覆 Hello 訊息（範例模組） |
 | `sudo` | `/sudo <玩家> <指令>`、`/sudo <玩家> c:<訊息>` | `essentialslite.sudo` | OP | 讓玩家以自己的權限執行指令或發言 |
 | `sudo` | `/sudo * <指令或 c:訊息>` | `essentialslite.sudo.all` | OP | 對所有在線玩家執行（跳過自己與受保護的玩家） |
 | `sudo` | — | `essentialslite.sudo.exempt` | OP | 有此權限的玩家不能被 sudo |
@@ -40,6 +42,13 @@ modules:
 | `feed` | `/feed [玩家]` | `essentialslite.feed`、`essentialslite.feed.others` | OP | 補滿飽食度 |
 
 `essentialslite.*` 包含全部權限，預設給 OP。指令後面的 `[玩家]` 是對別人使用，需要對應的 `.others` 權限；主控台使用時必須指定玩家。
+
+## 多語系（EssentialsI18N，選用）
+
+- 有安裝 EssentialsI18N 時，所有訊息依玩家的語言顯示（玩家用 `/lang` 自選 → 客戶端語言 → 伺服器預設語言）；主控台用伺服器預設語言。
+- 內建英文（`en_us`）與繁體中文（`zh_tw`），namespace 是 `essentialslite`。管理員可用 `/i18n set essentialslite <key> <語言> <文本>` 覆寫、`/i18n reset ...` 還原。
+- 沒有安裝時照常運作，所有人都看到內建的繁體中文訊息。
+- 訊息 key 與預設文本見 `src/main/java/com/sparxilium/essentialslite/i18n/DefaultTexts.java`。
 
 ### sellHand
 - 需要 [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlockedAPI) 與一個有註冊到 VaultUnlocked 的經濟插件；沒有 VaultUnlocked 時模組不會啟用。

@@ -17,16 +17,6 @@ public final class IceModule extends PlayerActionModule {
     }
 
     @Override
-    protected String verb() {
-        return "冰凍";
-    }
-
-    @Override
-    protected String targetMessage() {
-        return "你被冰凍了！";
-    }
-
-    @Override
     protected void apply(Player target) {
         target.setFreezeTicks(target.getMaxFreezeTicks());
     }

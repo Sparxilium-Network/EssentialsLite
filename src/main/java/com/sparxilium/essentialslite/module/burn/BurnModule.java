@@ -5,12 +5,11 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.Module;
 import com.sparxilium.essentialslite.module.PlayerArgs;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -55,9 +54,8 @@ public final class BurnModule implements Module {
 
         target.getScheduler().run(plugin, task -> {
             target.setFireTicks(seconds * 20);
-            sender.sendMessage(Component.text(
-                "已讓 " + target.getName() + " 燃燒 " + seconds + " 秒。", NamedTextColor.GREEN));
-        }, () -> sender.sendMessage(Component.text(target.getName() + " 已離線。", NamedTextColor.RED)));
+            Messages.send(sender, "burn.done", target.getName(), seconds);
+        }, () -> Messages.send(sender, "player-offline", target.getName()));
         return Command.SINGLE_SUCCESS;
     }
 }

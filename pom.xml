@@ -15,6 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <paper.version>26.2.build.135-stable</paper.version>
         <vaultunlocked.version>2.20</vaultunlocked.version>
+        <essentialsi18n.version>0.1.0-SNAPSHOT</essentialsi18n.version>
     </properties>
 
     <repositories>
@@ -39,6 +40,19 @@
             <groupId>net.milkbowl.vault</groupId>
             <artifactId>VaultUnlockedAPI</artifactId>
             <version>${vaultunlocked.version}</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- Optional: localized messages. Build EssentialsI18N with `mvn install` first (not in a public repo). -->
+        <dependency>
+            <groupId>com.sparxilium</groupId>
+            <artifactId>essentialsi18n-api</artifactId>
+            <version>${essentialsi18n.version}</version>
             <scope>provided</scope>
             <exclusions>
                 <exclusion>

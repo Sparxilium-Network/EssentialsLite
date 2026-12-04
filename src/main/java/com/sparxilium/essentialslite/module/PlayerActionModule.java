@@ -3,15 +3,16 @@ package com.sparxilium.essentialslite.module;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import io.papermc.paper.command.brigadier.Commands;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /**
  * Base for {@code /<command> [player]} modules: no argument acts on the sender,
  * a player name acts on that player and needs {@code essentialslite.<command>.others}.
+ * Messages use the keys {@code <command>.self} (to the target), {@code <command>.done}
+ * (to the sender when acting on someone else) and {@code <command>.dead}.
  */
 public abstract class PlayerActionModule implements Module {
 
@@ -21,12 +22,6 @@ public abstract class PlayerActionModule implements Module {
     protected abstract String command();
 
     protected abstract String description();
-
-    /** Verb used in messages, e.g. "治療". */
-    protected abstract String verb();
-
-    /** Message the affected player receives. */
-    protected abstract String targetMessage();
 
     /** Applies the effect. Runs on the target's own region thread. */
     protected abstract void apply(Player target);
@@ -75,15 +70,15 @@ public abstract class PlayerActionModule implements Module {
         // Folia: the target's state may only be touched on its own region thread.
         target.getScheduler().run(plugin, task -> {
             if (target.isDead()) {
-                sender.sendMessage(Component.text(target.getName() + " 已死亡，無法" + verb() + "。", NamedTextColor.RED));
+                Messages.send(sender, command() + ".dead", target.getName());
                 return;
             }
             apply(target);
-            target.sendMessage(Component.text(targetMessage(), NamedTextColor.GREEN));
+            Messages.send(target, command() + ".self");
             if (!sender.equals(target)) {
-                sender.sendMessage(Component.text("已" + verb() + " " + target.getName() + "。", NamedTextColor.GREEN));
+                Messages.send(sender, command() + ".done", target.getName());
             }
-        }, () -> sender.sendMessage(Component.text(target.getName() + " 已離線。", NamedTextColor.RED)));
+        }, () -> Messages.send(sender, "player-offline", target.getName()));
         return Command.SINGLE_SUCCESS;
     }
 }

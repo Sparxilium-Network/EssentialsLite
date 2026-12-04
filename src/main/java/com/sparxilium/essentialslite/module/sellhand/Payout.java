@@ -14,14 +14,24 @@ interface Payout {
 
     String format(BigDecimal amount);
 
-    record Result(boolean success, String error) {
+    /**
+     * Outcome of a deposit. On failure either {@code errorKey} (a message key of ours) or
+     * {@code error} (text from the economy plugin) is set.
+     */
+    record Result(boolean success, String errorKey, String error) {
 
         static Result ok() {
-            return new Result(true, "");
+            return new Result(true, null, null);
         }
 
+        /** Failure described by one of our message keys. */
+        static Result failKey(String key) {
+            return new Result(false, key, null);
+        }
+
+        /** Failure described by the economy plugin; falls back to a generic message. */
         static Result fail(String error) {
-            return new Result(false, error == null || error.isBlank() ? "未知錯誤" : error);
+            return error == null || error.isBlank() ? failKey("sell.error-unknown") : new Result(false, null, error);
         }
     }
 }

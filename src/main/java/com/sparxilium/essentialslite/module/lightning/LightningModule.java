@@ -3,11 +3,10 @@ package com.sparxilium.essentialslite.module.lightning;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
+import com.sparxilium.essentialslite.i18n.Messages;
 import com.sparxilium.essentialslite.module.Module;
 import com.sparxilium.essentialslite.module.PlayerArgs;
 import io.papermc.paper.command.brigadier.Commands;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -69,8 +68,7 @@ public final class LightningModule implements Module {
         player.getScheduler().run(plugin, task -> {
             Block block = player.getTargetBlockExact(MAX_DISTANCE);
             if (block == null) {
-                player.sendMessage(Component.text(
-                    MAX_DISTANCE + " 格內沒有看到方塊。", NamedTextColor.RED));
+                Messages.send(player, "lightning.no-block", MAX_DISTANCE);
                 return;
             }
             Location location = block.getLocation().add(0.5, 1, 0.5);
@@ -83,7 +81,7 @@ public final class LightningModule implements Module {
     private void strikePlayer(CommandSender sender, Player target) {
         target.getScheduler().run(plugin, task -> {
             target.getWorld().strikeLightning(target.getLocation());
-            sender.sendMessage(Component.text("已用閃電擊中 " + target.getName() + "。", NamedTextColor.GREEN));
-        }, () -> sender.sendMessage(Component.text(target.getName() + " 已離線。", NamedTextColor.RED)));
+            Messages.send(sender, "lightning.struck", target.getName());
+        }, () -> Messages.send(sender, "player-offline", target.getName()));
     }
 }
