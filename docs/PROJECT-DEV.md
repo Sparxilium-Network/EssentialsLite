@@ -10,7 +10,7 @@
 
 ## 授權與版控
 - 授權：GNU AGPL-3.0（`LICENSE`，`pom.xml` 標示 `AGPL-3.0-or-later`）。
-- Git 使用 SHA-256 物件格式（`git rev-parse --show-object-format` 應為 `sha256`）；建立 remote 時遠端也必須支援 SHA-256。
+- Git 使用 SHA-256 物件格式（`git rev-parse --show-object-format` 應為 `sha256`）。remote：`https://github.com/Sparxilium-Network/EssentialsLite.git`（SHA-256 repo）。
 
 ## 專案結構
 - `pom.xml`：Maven 建置；`src/main/resources` 開啟 resource filtering，`${project.version}` 會帶入版本號。
