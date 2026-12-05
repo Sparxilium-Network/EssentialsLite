@@ -1,6 +1,6 @@
 # EssentialsLite
 
-> 最後修改：2026-12-04 ｜ 基於 commit：`9015cfd`
+> 最後修改：2026-12-06 ｜ 基於 commit：`e58c2de`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 
@@ -57,3 +57,7 @@ modules:
 - 沒指定數量時賣掉整疊；數量超過手上數量時不賣。存錢失敗會把物品退回。
 
 開發說明見 [docs/PROJECT-DEV.md](docs/PROJECT-DEV.md)。
+
+## 授權
+
+以 [GNU AGPL-3.0](LICENSE) 授權（AGPL-3.0-or-later）。

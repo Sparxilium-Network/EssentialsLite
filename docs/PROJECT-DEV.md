@@ -1,12 +1,16 @@
 # 開發說明
 
-> 最後修改：2026-12-04 ｜ 基於 commit：`9015cfd`
+> 最後修改：2026-12-06 ｜ 基於 commit：`e58c2de`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
 - Folia API 沒有 26.2 版本，因此相依 `io.papermc.paper:paper-api:26.2.build.135-stable`（`provided`），並在 `paper-plugin.yml` 宣告 `folia-supported: true`。
 - 寫程式時必須遵守 Folia 的 region 執行緒模型：不可使用 `BukkitScheduler`，改用 `GlobalRegionScheduler`、`RegionScheduler`、`EntityScheduler` 或 `AsyncScheduler`。
 - Java 25（`maven.compiler.release=25`）。
+
+## 授權與版控
+- 授權：GNU AGPL-3.0（`LICENSE`，`pom.xml` 標示 `AGPL-3.0-or-later`）。
+- Git 使用 SHA-256 物件格式（`git rev-parse --show-object-format` 應為 `sha256`）；建立 remote 時遠端也必須支援 SHA-256。
 
 ## 專案結構
 - `pom.xml`：Maven 建置；`src/main/resources` 開啟 resource filtering，`${project.version}` 會帶入版本號。
