@@ -23,7 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <paper.version>26.2.build.135-stable</paper.version>
         <vaultunlocked.version>2.20</vaultunlocked.version>
-        <essentialsi18n.version>0.1.0-SNAPSHOT</essentialsi18n.version>
+        <essentialsi18n.version>1.0.0-SNAPSHOT</essentialsi18n.version>
     </properties>
 
     <repositories>
@@ -34,6 +34,17 @@
         <repository>
             <id>codemc-creatorfromhell</id>
             <url>https://repo.codemc.io/repository/creatorfromhell/</url>
+        </repository>
+        <repository>
+            <id>sparxilium</id>
+            <name>M1 Repository</name>
+            <url>https://m1-repo.sparxilium.com/snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
         </repository>
     </repositories>
 
@@ -56,7 +67,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        <!-- Optional: localized messages. Build EssentialsI18N with `mvn install` first (not in a public repo). -->
+        <!-- Optional: localized messages (EssentialsI18N, from the sparxilium repo). -->
         <dependency>
             <groupId>com.sparxilium</groupId>
             <artifactId>essentialsi18n-api</artifactId>

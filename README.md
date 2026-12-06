@@ -1,17 +1,14 @@
 # EssentialsLite
 
-> 最後修改：2026-12-06 ｜ 基於 commit：`e58c2de`
+> 最後修改：2026-12-07 ｜ 基於 commit：`05929e7`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 
 ## 建置
 
-需要 JDK 25 與 Maven。EssentialsI18N API 不在公開的 Maven repo，第一次建置前要先在 EssentialsI18N 專案安裝到本機：
+需要 JDK 25 與 Maven。所有相依（含 EssentialsI18N API）都會從 Maven repo 自動下載：
 
 ```
-cd <EssentialsI18N 專案>
-mvn -pl api -am install
-cd <EssentialsLite 專案>
 mvn package
 ```
 

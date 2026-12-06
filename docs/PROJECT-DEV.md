@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-12-06 ｜ 基於 commit：`e58c2de`
+> 最後修改：2026-12-07 ｜ 基於 commit：`05929e7`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -30,7 +30,7 @@
 ## 相依
 - VaultUnlockedAPI `2.20`（`provided`，repo `https://repo.codemc.io/repository/creatorfromhell/`）。`paper-plugin.yml` 以選用相依宣告 `Vault`。
 - 只有 sellHand 用到；Vault 相關類別只放在 `VaultPayout`，沒裝 VaultUnlocked 時不會被載入。
-- EssentialsI18N API `0.1.0-SNAPSHOT`（`provided`，選用相依）。不在公開 repo：先在 EssentialsI18N 專案執行 `mvn -pl api -am install`。API 類別只放在 `I18nTextSource`，沒裝 EssentialsI18N 時不會被載入。
+- EssentialsI18N API `1.0.0-SNAPSHOT`（`provided`，選用相依，repo `https://m1-repo.sparxilium.com/snapshots`）。API 類別只放在 `I18nTextSource`，沒裝 EssentialsI18N 時不會被載入。
 
 ## 訊息
 - 不要在程式裡寫死玩家看得到的文字，一律用 `Messages.send(...)`／`Messages.get(...)`，並在 `DefaultTexts` 的英文與繁中兩份都加上 key。
