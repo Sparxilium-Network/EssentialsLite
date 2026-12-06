@@ -16,3 +16,14 @@
 ## 其他
 - 伺服器重開後 TestDummy bot 約 10 秒自動重連（不需 reconnect）。
 - 測完 `lp user EssLite_1 permission clear`，bot 已移除。
+
+## EssentialsI18N 1.0.0（2026-12-07）
+- EssentialsLite 改用 repo 上的 API `1.0.0-SNAPSHOT` 編譯；伺服器部署 EssentialsI18N 1.0.0（本機 `C:\code\EssentialsI18N` 建置的 `EssentialsI18N-Paper-1.0.0.jar`）。
+- 1.0.0 的設定檔格式改了：`database:` → `storage:`（`type: mysql` + `mysql:` 子區段）。舊格式不會自動轉換，只會警告並改用 SQLite，所以升級時要手動改寫設定（密碼仍由腳本從 `.env` 寫入）。
+- 1.0.0 權限全部預設 false（含 OP），bot 使用 `/lang` 要給 `essentialsi18n.lang`。
+- log：`Using MySQL storage …`、`EssentialsI18N enabled (database mode)`、`Using EssentialsI18N for messages (namespace 'essentialslite').`，沒有錯誤。
+- bot（en_us）：`/heal` → `You have been healed.`；`/sell hand 1` → `Sold 1 x Diamond for $100.00.`
+- `/lang zh_tw` → `/sell hand 1` → 「已賣出 1 個 Diamond，獲得 $100.00。」
+- 主控台 `i18n set essentialslite heal.self zh_tw <gold>血量全滿！` → bot 收到「血量全滿！」；伺服器重開後語言選擇與覆寫都還在（MySQL）；`i18n reset` 後回到「你已被治療。」；`/lang auto` 清除選擇。
+- 主控台 `heal` → `Please specify a player when using the console.`；`sudo EssLite_1 c:<red><click:run_command:/op EssLite_1>hi` 的回覆原樣顯示標籤。
+- 測完 `lp user EssLite_1 permission clear`，bot 已移除。

@@ -10,4 +10,4 @@
 | `verification/initial-boot.md` | 測試伺服器初次驗證：NextEco 轉帳、FreedomChat、LuckPerms MySQL | boot, pay, freedomchat, luckperms, mysql |
 | `verification/sudo-sellhand.md` | sudo（含 *、exempt）與 sellHand 各情境，含透過 NextEco 成功賣出 | sudo, sell, worth, vault, economy |
 | `verification/fun-heal-modules.md` | lightning、nuke（不破壞方塊）、burn、ice、heal、feed；Folia 主控台驗證限制 | lightning, nuke, tnt, burn, ice, heal, feed, effect |
-| `verification/i18n-integration.md` | 內建訊息與 EssentialsI18N 語言切換、覆寫、標籤注入測試 | i18n, lang, locale, minimessage |
+| `verification/i18n-integration.md` | 內建訊息與 EssentialsI18N（含 1.0.0）語言切換、覆寫、重開保留、標籤注入測試；1.0.0 設定格式變更 | i18n, lang, locale, minimessage |
