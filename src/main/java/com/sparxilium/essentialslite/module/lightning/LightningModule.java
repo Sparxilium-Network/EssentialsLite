@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module.lightning;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
@@ -90,7 +92,7 @@ public final class LightningModule implements Module {
         player.getScheduler().run(plugin, task -> {
             Block block = player.getTargetBlockExact(MAX_DISTANCE);
             if (block == null) {
-                Messages.send(player, "lightning.no-block", MAX_DISTANCE);
+                Messages.send(player, "lightning.no-block", arg("distance", MAX_DISTANCE));
                 return;
             }
             Location location = block.getLocation().add(0.5, 1, 0.5);
@@ -112,7 +114,7 @@ public final class LightningModule implements Module {
     private void strikePlayer(CommandSender sender, Player target) {
         target.getScheduler().run(plugin, task -> {
             target.getWorld().strikeLightning(target.getLocation());
-            Messages.send(sender, "lightning.struck", target.getName());
-        }, () -> Messages.send(sender, "player-offline", target.getName()));
+            Messages.send(sender, "lightning.struck", arg("player", target.getName()));
+        }, () -> Messages.send(sender, "player-offline", arg("player", target.getName())));
     }
 }

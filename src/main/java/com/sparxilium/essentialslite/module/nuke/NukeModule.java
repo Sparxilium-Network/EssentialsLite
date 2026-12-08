@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module.nuke;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
@@ -95,7 +97,7 @@ public final class NukeModule implements Module, Listener {
                             return 0;
                         }
                         nuke(target);
-                        Messages.send(sender, "nuke.done", target.getName());
+                        Messages.send(sender, "nuke.done", arg("player", target.getName()));
                         return Command.SINGLE_SUCCESS;
                     }))
                 .build(),
@@ -113,7 +115,7 @@ public final class NukeModule implements Module, Listener {
     private int nukeAll(CommandSender sender) {
         List<Player> targets = new ArrayList<>(Bukkit.getOnlinePlayers());
         targets.forEach(this::nuke);
-        Messages.send(sender, "nuke.done-all", targets.size());
+        Messages.send(sender, "nuke.done-all", arg("count", targets.size()));
         return targets.isEmpty() ? 0 : Command.SINGLE_SUCCESS;
     }
 

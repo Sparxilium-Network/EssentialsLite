@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module.burn;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -79,8 +81,8 @@ public final class BurnModule implements Module {
         // Folia：在目標自己的 region 執行緒上修改目標。
         target.getScheduler().run(plugin, task -> {
             target.setFireTicks(seconds * 20);
-            Messages.send(sender, "burn.done", target.getName(), seconds);
-        }, () -> Messages.send(sender, "player-offline", target.getName()));
+            Messages.send(sender, "burn.done", arg("player", target.getName()), arg("seconds", seconds));
+        }, () -> Messages.send(sender, "player-offline", arg("player", target.getName())));
         return Command.SINGLE_SUCCESS;
     }
 }

@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module.sellhand;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -145,7 +147,7 @@ public final class SellHandModule implements Module {
         int held = hand.getAmount();
         int amount = requested == null ? held : requested;
         if (amount > held) {
-            Messages.send(player, "sell.not-enough", held);
+            Messages.send(player, "sell.not-enough", arg("amount", held));
             return;
         }
 
@@ -191,16 +193,16 @@ public final class SellHandModule implements Module {
      */
     private void finish(Player player, ItemStack sold, BigDecimal total, Payout.Result result) {
         if (result.success()) {
-            Messages.send(player, "sell.sold",
-                sold.getAmount(), Component.translatable(sold.getType()), payout.format(total));
+            Messages.send(player, "sell.sold", arg("amount", sold.getAmount()),
+                arg("item", Component.translatable(sold.getType())), arg("price", payout.format(total)));
             return;
         }
         // Refund; whatever does not fit in the inventory is dropped at the player's feet.
         // 退回物品；背包放不下的掉在玩家腳下。
         player.getInventory().addItem(sold).values()
             .forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left));
-        Messages.send(player, "sell.failed",
-            result.errorKey() != null ? Messages.get(player, result.errorKey()) : result.error());
+        Messages.send(player, "sell.failed", arg("reason",
+            result.errorKey() != null ? Messages.get(player, result.errorKey()) : result.error()));
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.sparxilium.essentialslite.i18n.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -54,7 +56,7 @@ public final class PlayerArgs {
     public static Player find(CommandSender sender, String name) {
         Player player = Bukkit.getPlayerExact(name);
         if (player == null) {
-            Messages.send(sender, "player-not-found", name);
+            Messages.send(sender, "player-not-found", arg("player", name));
         }
         return player;
     }

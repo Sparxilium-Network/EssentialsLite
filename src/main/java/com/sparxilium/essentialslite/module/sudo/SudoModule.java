@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module.sudo;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -100,13 +102,14 @@ public final class SudoModule implements Module {
             return 0;
         }
         if (player.hasPermission(PERMISSION_EXEMPT)) {
-            Messages.send(sender, "sudo.exempt", player.getName());
+            Messages.send(sender, "sudo.exempt", arg("player", player.getName()));
             return 0;
         }
 
         run(player, action);
         plugin.getLogger().info(sender.getName() + " sudo " + player.getName() + ": " + action.describe());
-        Messages.send(sender, action.chat() ? "sudo.chat" : "sudo.command", player.getName(), action.text());
+        Messages.send(sender, action.chat() ? "sudo.chat" : "sudo.command",
+            arg("player", player.getName()), arg(action.chat() ? "message" : "command", action.text()));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -141,9 +144,10 @@ public final class SudoModule implements Module {
         targets.forEach(player -> run(player, action));
         plugin.getLogger().info(sender.getName() + " sudo * (" + targets.size() + " players): " + action.describe());
 
-        Messages.send(sender, action.chat() ? "sudo.all-chat" : "sudo.all-command", targets.size(), action.text());
+        Messages.send(sender, action.chat() ? "sudo.all-chat" : "sudo.all-command",
+            arg("count", targets.size()), arg(action.chat() ? "message" : "command", action.text()));
         if (exempt > 0) {
-            Messages.send(sender, "sudo.all-skipped", exempt);
+            Messages.send(sender, "sudo.all-skipped", arg("count", exempt));
         }
         return targets.isEmpty() ? 0 : Command.SINGLE_SUCCESS;
     }

@@ -23,7 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <paper.version>26.2.build.135-stable</paper.version>
         <vaultunlocked.version>2.20</vaultunlocked.version>
-        <essentialsi18n.version>1.0.0-SNAPSHOT</essentialsi18n.version>
+        <essentialsi18n.version>1.0.1-SNAPSHOT</essentialsi18n.version>
     </properties>
 
     <repositories>
@@ -85,9 +85,20 @@
     <build>
         <finalName>${project.name}-${project.version}</finalName>
         <resources>
+            <!-- Fill ${...} in config files; language files are copied as they are. -->
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
+                <excludes>
+                    <exclude>lang/**</exclude>
+                </excludes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>lang/**</include>
+                </includes>
             </resource>
         </resources>
         <plugins>

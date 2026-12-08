@@ -1,6 +1,6 @@
 # EssentialsLite
 
-> 最後修改：2026-12-08 ｜ 基於 commit：`f34b317`
+> 最後修改：2026-12-08 ｜ 基於 commit：`05c9123`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 
@@ -45,7 +45,7 @@ modules:
 - 有安裝 EssentialsI18N 時，所有訊息依玩家的語言顯示（玩家用 `/lang` 自選 → 客戶端語言 → 伺服器預設語言）；主控台用伺服器預設語言。
 - 內建英文（`en_us`）與繁體中文（`zh_tw`），namespace 是 `essentialslite`。管理員可用 `/i18n set essentialslite <key> <語言> <文本>` 覆寫、`/i18n reset ...` 還原。
 - 沒有安裝時照常運作，所有人都看到內建的繁體中文訊息。
-- 訊息 key 與預設文本見 `src/main/java/com/sparxilium/essentialslite/i18n/DefaultTexts.java`。
+- 訊息放在語言檔 `src/main/resources/lang/en_us.json`、`zh_tw.json`（JSON，MiniMessage 格式，參數寫成具名的 `{player}`、`{count}`…，翻譯可自由調換順序）。
 
 ### sellHand
 - 需要 [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlockedAPI) 與一個有註冊到 VaultUnlocked 的經濟插件；沒有 VaultUnlocked 時模組不會啟用。

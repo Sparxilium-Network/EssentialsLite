@@ -1,0 +1,48 @@
+{
+  "player-not-found": "<red>Player not online: {player}",
+  "player-offline": "<red>{player} went offline.",
+  "console-needs-player": "<red>Please specify a player when using the console.",
+  "players-only": "<red>Only players can use this command.",
+
+  "sudo.empty": "<red>Enter a command or message to run.",
+  "sudo.exempt": "<red>{player} is protected and cannot be sudo'd.",
+  "sudo.command": "<green>Made {player} run: /{command}",
+  "sudo.chat": "<green>Made {player} say: {message}",
+  "sudo.all-command": "<green>Made {count} player(s) run: /{command}",
+  "sudo.all-chat": "<green>Made {count} player(s) say: {message}",
+  "sudo.all-skipped": "<yellow>Skipped {count} protected player(s).",
+
+  "sell.empty-hand": "<red>You are not holding anything.",
+  "sell.not-sellable": "<red>This item cannot be sold.",
+  "sell.enchanted": "<red>Enchanted items cannot be sold.",
+  "sell.damaged": "<red>Damaged items cannot be sold.",
+  "sell.special-data": "<red>This item has special data and cannot be sold.",
+  "sell.not-enough": "<red>You only have {amount} in your hand.",
+  "sell.no-economy": "<red>No economy is available, so nothing can be sold right now.",
+  "sell.sold": "<green>Sold {amount} x {item} for {price}.",
+  "sell.failed": "<red>Sale failed: {reason}. Your items were returned.",
+  "sell.error-unknown": "unknown error",
+  "sell.error-no-economy": "no economy available",
+  "sell.error-economy": "the economy plugin reported an error",
+
+  "lightning.no-block": "<red>No block in sight within {distance} blocks.",
+  "lightning.struck": "<green>Struck {player} with lightning.",
+
+  "nuke.done": "<green>Nuked {player}.",
+  "nuke.done-all": "<green>Nuked {count} player(s).",
+  "nuke.incoming": "<red>Nuke incoming!",
+
+  "burn.done": "<green>Set {player} on fire for {seconds} second(s).",
+
+  "heal.self": "<green>You have been healed.",
+  "heal.done": "<green>Healed {player}.",
+  "heal.dead": "<red>{player} is dead and cannot be healed.",
+
+  "feed.self": "<green>You have been fed.",
+  "feed.done": "<green>Fed {player}.",
+  "feed.dead": "<red>{player} is dead and cannot be fed.",
+
+  "ice.self": "<aqua>You have been frozen!",
+  "ice.done": "<green>Froze {player}.",
+  "ice.dead": "<red>{player} is dead and cannot be frozen."
+}

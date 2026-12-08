@@ -1,10 +1,9 @@
 package com.sparxilium.essentialslite.i18n;
 
+import com.sparxilium.essentialsi18n.api.Arg;
 import com.sparxilium.essentialsi18n.api.EssentialsI18NProvider;
-import com.sparxilium.essentialsi18n.api.I18n;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
 /**
  * Messages in each player's language via EssentialsI18N. The console gets the server's
@@ -15,27 +14,27 @@ import org.bukkit.entity.Player;
  */
 final class I18nTextSource implements TextSource {
 
-    /** The EssentialsI18N service. / EssentialsI18N 服務。 */
-    private final I18n i18n;
+    /** Our namespace in EssentialsI18N. / 本插件在 EssentialsI18N 的 namespace。 */
+    private final com.sparxilium.essentialsi18n.api.Messages messages;
 
     /**
-     * Connects to EssentialsI18N and registers the English and Traditional Chinese defaults.
+     * Connects to EssentialsI18N and registers every {@code lang/*.json} in the jar as defaults.
      * <p>
-     * 連接 EssentialsI18N，並註冊英文與繁體中文的預設文本。
+     * 連接 EssentialsI18N，並把 jar 內所有 {@code lang/*.json} 註冊為預設文本。
      */
     I18nTextSource() {
-        this.i18n = EssentialsI18NProvider.get();
-        i18n.registerDefaults(Messages.NAMESPACE, DefaultTexts.EN_US, DefaultTexts.ENGLISH);
-        i18n.registerDefaults(Messages.NAMESPACE, DefaultTexts.ZH_TW, DefaultTexts.TRADITIONAL_CHINESE);
+        this.messages = EssentialsI18NProvider.get().namespace(Messages.NAMESPACE)
+            .registerResources(I18nTextSource.class, Messages.LANG_DIR);
     }
 
     @Override
-    public Component render(CommandSender recipient, String key, Object... args) {
-        if (recipient instanceof Player player) {
-            // Player: their /lang choice, then client language, then server default.
-            // 玩家：先看 /lang 的選擇，再看客戶端語言，最後是伺服器預設語言。
-            return i18n.component(player.getUniqueId(), Messages.NAMESPACE, key, args);
+    public Component render(CommandSender recipient, String key, MessageArg... args) {
+        Object[] converted = new Object[args.length];
+        for (int i = 0; i < args.length; i++) {
+            converted[i] = Arg.of(args[i].name(), args[i].value());
         }
-        return i18n.component(i18n.defaultLocale(), Messages.NAMESPACE, key, args);
+        // Player: their /lang choice, then client language, then server default; console: server default.
+        // 玩家：先看 /lang 的選擇，再看客戶端語言，最後是伺服器預設語言；主控台：伺服器預設語言。
+        return messages.component(recipient, key, converted);
     }
 }

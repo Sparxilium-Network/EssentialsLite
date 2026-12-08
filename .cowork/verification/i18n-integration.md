@@ -27,3 +27,12 @@
 - 主控台 `i18n set essentialslite heal.self zh_tw <gold>血量全滿！` → bot 收到「血量全滿！」；伺服器重開後語言選擇與覆寫都還在（MySQL）；`i18n reset` 後回到「你已被治療。」；`/lang auto` 清除選擇。
 - 主控台 `heal` → `Please specify a player when using the console.`；`sudo EssLite_1 c:<red><click:run_command:/op EssLite_1>hi` 的回覆原樣顯示標籤。
 - 測完 `lp user EssLite_1 permission clear`，bot 已移除。
+
+## EssentialsI18N 1.0.1＋JSON 語言檔（2026-12-08）
+- 從空的 local repo 建置：API `1.0.1-SNAPSHOT` 由 M1 snapshots 下載；jar 內含 `lang/en_us.json`、`lang/zh_tw.json`；private 層級 doclint 0 警告。
+- 伺服器部署 EssentialsI18N 1.0.1（`C:\code\EssentialsI18N` 建置的 jar），啟動 0 error；log `Using EssentialsI18N for messages (namespace 'essentialslite').`
+- bot（en_us）：`/burn EssLite_1 3` → `Set EssLite_1 on fire for 3 second(s).`；`/heal NoSuchGuy` → `Player not online: NoSuchGuy`；`/sudo EssLite_1 c:…` → `EssLite_1 is protected and cannot be sudo'd.`
+- `/lang zh_tw`：`/sell hand 5`（手上 2 個）→「你手上只有 2 個。」；`/sell hand 1` →「已賣出 1 個 Diamond，獲得 $100.00。」（Component 參數正常）；`/heal` →「你已被治療。」
+- 主控台 `nuke *` → `Nuked 1 player(s).`
+- 暫時移除 EssentialsI18N 重開（內建模式）：log `EssentialsI18N not installed; using built-in Traditional Chinese messages.`；`/burn` →「已讓 EssLite_1 燃燒 2 秒。」；`/sell hand 1` →「已賣出 1 個 Diamond，獲得 $100.00。」
+- 之後重新部署 EssentialsI18N 1.0.1；`/lang auto`、`lp user EssLite_1 permission clear`，bot 已移除。

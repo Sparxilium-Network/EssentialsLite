@@ -8,18 +8,23 @@ import org.bukkit.plugin.java.JavaPlugin;
 /**
  * All player-facing messages. Uses EssentialsI18N (each player's language) when it is
  * installed, otherwise the built-in Traditional Chinese texts.
- * Keys and default texts are in {@link DefaultTexts}; namespace {@value #NAMESPACE}.
+ * Texts are in the jar's {@code lang/<locale>.json} files; namespace {@value #NAMESPACE}.
+ * Arguments are named: {@code {player}} in a text is filled by {@code arg("player", name)}.
  * <p>
  * 所有給玩家看的訊息。有安裝 EssentialsI18N 時依每位玩家的語言顯示，否則使用內建的繁體中文。
- * 訊息 key 與預設文本在 {@link DefaultTexts}；namespace 為 {@value #NAMESPACE}。
+ * 文本在 jar 內的 {@code lang/<語言代碼>.json}；namespace 為 {@value #NAMESPACE}。
+ * 參數採具名寫法：文本中的 {@code {player}} 由 {@code arg("player", name)} 代入。
  */
 public final class Messages {
 
     /** EssentialsI18N namespace of this plugin. / 本插件在 EssentialsI18N 的 namespace。 */
     public static final String NAMESPACE = "essentialslite";
 
+    /** Folder of the language files inside the jar. / jar 內語言檔所在的資料夾。 */
+    static final String LANG_DIR = "lang";
+
     /** Current message source; built-in until {@link #init} runs. / 目前的訊息來源；{@link #init} 執行前為內建文本。 */
-    private static volatile TextSource source = builtin();
+    private static volatile TextSource source = BuiltinTextSource.load();
 
     /**
      * Static members only.
@@ -40,7 +45,7 @@ public final class Messages {
         // Check first, so the EssentialsI18N API classes are never loaded when it is missing.
         // 先檢查插件是否存在，沒安裝時完全不會載入 EssentialsI18N 的 API 類別。
         if (plugin.getServer().getPluginManager().getPlugin("EssentialsI18N") == null) {
-            source = builtin();
+            source = BuiltinTextSource.load();
             plugin.getLogger().info("EssentialsI18N not installed; using built-in Traditional Chinese messages.");
             return;
         }
@@ -50,24 +55,23 @@ public final class Messages {
         } catch (RuntimeException | LinkageError e) {
             // Incompatible or broken EssentialsI18N: keep working with the built-in texts.
             // EssentialsI18N 版本不相容或無法使用時，改用內建文本繼續運作。
-            source = builtin();
+            source = BuiltinTextSource.load();
             plugin.getLogger().log(Level.WARNING,
                 "EssentialsI18N is installed but could not be used; using built-in messages.", e);
         }
     }
 
     /**
-     * The message in the recipient's language. String arguments are inserted as plain text;
-     * Component arguments are kept as they are.
+     * The message in the recipient's language.
      * <p>
-     * 以收件者的語言產生訊息。字串參數以純文字插入；Component 參數原樣保留。
+     * 以收件者的語言產生訊息。
      *
      * @param recipient who will read the message / 收件者
      * @param key the message key / 訊息 key
-     * @param args the {@code {0}}, {@code {1}}... arguments / {@code {0}}、{@code {1}}… 參數
+     * @param args the named arguments, see {@link #arg} / 具名參數，見 {@link #arg}
      * @return the message / 訊息
      */
-    public static Component get(CommandSender recipient, String key, Object... args) {
+    public static Component get(CommandSender recipient, String key, MessageArg... args) {
         return source.render(recipient, key, args);
     }
 
@@ -78,20 +82,22 @@ public final class Messages {
      *
      * @param recipient who receives the message / 收件者
      * @param key the message key / 訊息 key
-     * @param args the {@code {0}}, {@code {1}}... arguments / {@code {0}}、{@code {1}}… 參數
+     * @param args the named arguments, see {@link #arg} / 具名參數，見 {@link #arg}
      */
-    public static void send(CommandSender recipient, String key, Object... args) {
+    public static void send(CommandSender recipient, String key, MessageArg... args) {
         recipient.sendMessage(get(recipient, key, args));
     }
 
     /**
-     * Built-in Traditional Chinese, with English for missing keys.
+     * A named argument for {@link #send} and {@link #get}.
      * <p>
-     * 內建繁體中文，缺少的 key 用英文補。
+     * 建立給 {@link #send}、{@link #get} 用的具名參數。
      *
-     * @return the built-in source / 內建文本來源
+     * @param name the name used in the text as {@code {name}} / 文本中寫成 {@code {name}} 的名稱
+     * @param value the value; strings are plain text, Components are kept / 值；字串為純文字，Component 原樣保留
+     * @return the argument / 參數
      */
-    private static TextSource builtin() {
-        return new BuiltinTextSource(DefaultTexts.TRADITIONAL_CHINESE, DefaultTexts.ENGLISH);
+    public static MessageArg arg(String name, Object value) {
+        return new MessageArg(name, value);
     }
 }

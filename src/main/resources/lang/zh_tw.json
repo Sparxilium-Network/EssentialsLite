@@ -1,0 +1,48 @@
+{
+  "player-not-found": "<red>找不到在線玩家：{player}",
+  "player-offline": "<red>{player} 已離線。",
+  "console-needs-player": "<red>主控台請指定玩家。",
+  "players-only": "<red>只有玩家可以使用這個指令。",
+
+  "sudo.empty": "<red>請輸入要執行的指令或訊息。",
+  "sudo.exempt": "<red>{player} 受到保護，不能被 sudo。",
+  "sudo.command": "<green>已讓 {player} 執行：/{command}",
+  "sudo.chat": "<green>已讓 {player} 說：{message}",
+  "sudo.all-command": "<green>已讓 {count} 位玩家執行：/{command}",
+  "sudo.all-chat": "<green>已讓 {count} 位玩家說：{message}",
+  "sudo.all-skipped": "<yellow>略過 {count} 位受保護的玩家。",
+
+  "sell.empty-hand": "<red>你手上沒有物品。",
+  "sell.not-sellable": "<red>這個物品不能出售。",
+  "sell.enchanted": "<red>附魔過的物品不能出售。",
+  "sell.damaged": "<red>有耐久損耗的物品不能出售。",
+  "sell.special-data": "<red>這個物品帶有特殊資料，不能出售。",
+  "sell.not-enough": "<red>你手上只有 {amount} 個。",
+  "sell.no-economy": "<red>目前沒有可用的經濟系統，無法出售。",
+  "sell.sold": "<green>已賣出 {amount} 個 {item}，獲得 {price}。",
+  "sell.failed": "<red>出售失敗：{reason}，物品已退回。",
+  "sell.error-unknown": "未知錯誤",
+  "sell.error-no-economy": "沒有可用的經濟系統",
+  "sell.error-economy": "經濟系統發生錯誤",
+
+  "lightning.no-block": "<red>{distance} 格內沒有看到方塊。",
+  "lightning.struck": "<green>已用閃電擊中 {player}。",
+
+  "nuke.done": "<green>已對 {player} 投下核彈。",
+  "nuke.done-all": "<green>已對 {count} 位玩家投下核彈。",
+  "nuke.incoming": "<red>核彈來襲！",
+
+  "burn.done": "<green>已讓 {player} 燃燒 {seconds} 秒。",
+
+  "heal.self": "<green>你已被治療。",
+  "heal.done": "<green>已治療 {player}。",
+  "heal.dead": "<red>{player} 已死亡，無法治療。",
+
+  "feed.self": "<green>你已被餵飽。",
+  "feed.done": "<green>已餵飽 {player}。",
+  "feed.dead": "<red>{player} 已死亡，無法餵飽。",
+
+  "ice.self": "<aqua>你被冰凍了！",
+  "ice.done": "<green>已冰凍 {player}。",
+  "ice.dead": "<red>{player} 已死亡，無法冰凍。"
+}

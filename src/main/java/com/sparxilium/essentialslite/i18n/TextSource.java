@@ -17,8 +17,8 @@ interface TextSource {
      *
      * @param recipient who will receive the message (decides the language) / 收件者（決定語言）
      * @param key the message key / 訊息 key
-     * @param args the {@code {0}}, {@code {1}}... arguments / {@code {0}}、{@code {1}}… 參數
+     * @param args the named arguments / 具名參數
      * @return the rendered message / 產生的訊息
      */
-    Component render(CommandSender recipient, String key, Object... args);
+    Component render(CommandSender recipient, String key, MessageArg... args);
 }

@@ -1,5 +1,7 @@
 package com.sparxilium.essentialslite.module;
 
+import static com.sparxilium.essentialslite.i18n.Messages.arg;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.sparxilium.essentialslite.EssentialsLite;
@@ -128,17 +130,17 @@ public abstract class PlayerActionModule implements Module {
         // Folia：目標的狀態只能在它自己的 region 執行緒上修改。
         target.getScheduler().run(plugin, task -> {
             if (target.isDead()) {
-                Messages.send(sender, command() + ".dead", target.getName());
+                Messages.send(sender, command() + ".dead", arg("player", target.getName()));
                 return;
             }
             apply(target);
             Messages.send(target, command() + ".self");
             if (!sender.equals(target)) {
-                Messages.send(sender, command() + ".done", target.getName());
+                Messages.send(sender, command() + ".done", arg("player", target.getName()));
             }
             // Retired callback: the target left before the task ran.
             // 退役回呼：任務執行前目標已離線。
-        }, () -> Messages.send(sender, "player-offline", target.getName()));
+        }, () -> Messages.send(sender, "player-offline", arg("player", target.getName())));
         return Command.SINGLE_SUCCESS;
     }
 }
