@@ -8,16 +8,20 @@ folia-supported: true
 dependencies:
   server:
     # VaultUnlocked (plugin name "Vault") - needed only by the sellHand module
+    # VaultUnlocked（插件名稱 "Vault"）：只有 sellHand 模組需要
     Vault:
       load: BEFORE
       required: false
       join-classpath: true
     # EssentialsI18N - optional; when installed, messages follow each player's language
+    # EssentialsI18N：選用；安裝後訊息會依每位玩家的語言顯示
     EssentialsI18N:
       load: BEFORE
       required: false
       join-classpath: true
 
+# Every permission defaults to OP, except essentialslite.sell.hand (everyone).
+# 所有權限預設只給 OP；只有 essentialslite.sell.hand 預設所有人都有。
 permissions:
   essentialslite.*:
     description: Grants all EssentialsLite permissions

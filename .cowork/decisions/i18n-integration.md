@@ -8,5 +8,4 @@
   - 內建模式的格式化方式與 EssentialsI18N 相同（`{n}` → `<argn>` placeholder，字串 unparsed），兩種模式行為一致。
   - sellHand 的退款錯誤改成訊息 key（`sell.error-*`）；經濟插件回傳的錯誤文字則原樣顯示。
 - API 原本要先在 EssentialsI18N 專案 `mvn -pl api -am install`；2026-12-07 改用使用者提供的 Reposilite repo `https://m1-repo.sparxilium.com/snapshots`（使用者貼的 URL 是 `/<repository>` 佔位，實測只有 `snapshots` 有此 artifact），版本 `1.0.0-SNAPSHOT`，不再需要本機 install。
-- 測試伺服器上的 EssentialsI18N 用 `.env` 的 MySQL（資料庫模式）。
-- 使用者要求移除 hello 模組（EssentialsI18N 也有 `/hello`，原本會撞名）。
+- 測試伺服器上的 EssentialsI18N 用 `.env` 的 MySQL；2026-12-07 升到 1.0.0（設定改為 `storage:` 格式，見 `verification/i18n-integration.md`）。

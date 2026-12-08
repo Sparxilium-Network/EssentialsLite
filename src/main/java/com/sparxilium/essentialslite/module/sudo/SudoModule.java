@@ -16,19 +16,36 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /**
- * /sudo &lt;player|*&gt; &lt;command|c:message&gt; - make a player run a command or chat.
+ * {@code /sudo <player|*> <command|c:message>} - makes a player run a command or chat.
  * The command runs with the target's own permissions.
+ * <p>
+ * {@code /sudo <玩家|*> <指令|c:訊息>}：讓玩家執行指令或發送聊天訊息。
+ * 指令以目標玩家自己的權限執行。
  */
 public final class SudoModule implements Module {
 
+    /** Permission to use /sudo on one player. / 對單一玩家使用 /sudo 的權限。 */
     static final String PERMISSION = "essentialslite.sudo";
+    /** Permission to use /sudo * on everyone. / 對所有玩家使用 /sudo * 的權限。 */
     static final String PERMISSION_ALL = "essentialslite.sudo.all";
+    /** Players with this permission cannot be sudo'd. / 有此權限的玩家不能被 sudo。 */
     static final String PERMISSION_EXEMPT = "essentialslite.sudo.exempt";
 
+    /** Literal that targets every player. / 代表所有玩家的 literal。 */
     private static final String ALL = "*";
+    /** Prefix that turns the action into a chat message. / 讓動作變成聊天訊息的前綴。 */
     private static final String CHAT_PREFIX = "c:";
 
+    /** Plugin instance, set in {@link #enable}. / 插件實例，在 {@link #enable} 時設定。 */
     private EssentialsLite plugin;
+
+    /**
+     * Creates the module; it does nothing until enabled in config.yml.
+     * <p>
+     * 建立模組；在 config.yml 啟用前不會做任何事。
+     */
+    public SudoModule() {
+    }
 
     @Override
     public String id() {
@@ -46,6 +63,7 @@ public final class SudoModule implements Module {
             Commands.literal("sudo")
                 .requires(src -> src.getSender().hasPermission(PERMISSION))
                 // "*" is not a valid unquoted Brigadier word, so it gets its own literal branch.
+                // "*" 不是 Brigadier 允許的未加引號字詞，所以獨立成一個 literal 分支。
                 .then(Commands.literal(ALL)
                     .requires(src -> src.getSender().hasPermission(PERMISSION_ALL))
                     .then(Commands.argument("action", StringArgumentType.greedyString())
@@ -59,6 +77,14 @@ public final class SudoModule implements Module {
             "Make a player run a command or chat (c:<message>)");
     }
 
+    /**
+     * Runs {@code /sudo <player> <action>}.
+     * <p>
+     * 執行 {@code /sudo <玩家> <動作>}。
+     *
+     * @param ctx the command context / 指令上下文
+     * @return the Brigadier result / Brigadier 結果值
+     */
     private int execute(CommandContext<CommandSourceStack> ctx) {
         CommandSender sender = ctx.getSource().getSender();
         String target = StringArgumentType.getString(ctx, "target");
@@ -84,6 +110,15 @@ public final class SudoModule implements Module {
         return Command.SINGLE_SUCCESS;
     }
 
+    /**
+     * Runs {@code /sudo * <action>}: every online player except the sender and exempt players.
+     * <p>
+     * 執行 {@code /sudo * <動作>}：所有線上玩家，但略過執行者自己與受保護的玩家。
+     *
+     * @param sender who ran the command / 執行指令的人
+     * @param action what the players should do / 玩家要執行的動作
+     * @return the Brigadier result / Brigadier 結果值
+     */
     private int executeAll(CommandSender sender, Action action) {
         if (action.text().isEmpty()) {
             Messages.send(sender, "sudo.empty");
@@ -113,7 +148,15 @@ public final class SudoModule implements Module {
         return targets.isEmpty() ? 0 : Command.SINGLE_SUCCESS;
     }
 
-    /** Folia: the target's command/chat must run on the target's own region thread. */
+    /**
+     * Makes the player perform the action. Folia: the target's command or chat must run
+     * on the target's own region thread.
+     * <p>
+     * 讓玩家執行動作。Folia：目標的指令或聊天必須在目標自己的 region 執行緒上執行。
+     *
+     * @param player the player who acts / 執行動作的玩家
+     * @param action the command or chat message / 指令或聊天訊息
+     */
     private void run(Player player, Action action) {
         player.getScheduler().run(plugin, task -> {
             if (action.chat()) {
@@ -124,8 +167,24 @@ public final class SudoModule implements Module {
         }, null);
     }
 
+    /**
+     * A parsed sudo action.
+     * <p>
+     * 解析後的 sudo 動作。
+     *
+     * @param chat true for a chat message, false for a command / true 為聊天訊息，false 為指令
+     * @param text the message, or the command without the leading slash / 訊息內容，或不含開頭斜線的指令
+     */
     private record Action(boolean chat, String text) {
 
+        /**
+         * Parses {@code c:message}, {@code /command} or {@code command}.
+         * <p>
+         * 解析 {@code c:訊息}、{@code /指令} 或 {@code 指令}。
+         *
+         * @param raw the text typed after the target / 目標後面輸入的文字
+         * @return the action / 動作
+         */
         static Action parse(String raw) {
             String trimmed = raw.strip();
             if (trimmed.regionMatches(true, 0, CHAT_PREFIX, 0, CHAT_PREFIX.length())) {
@@ -135,7 +194,13 @@ public final class SudoModule implements Module {
             return new Action(false, command);
         }
 
-        /** For the server log. */
+        /**
+         * English description for the server log.
+         * <p>
+         * 寫進伺服器 log 的英文描述。
+         *
+         * @return the description / 描述
+         */
         String describe() {
             return chat ? "chat: " + text : "/" + text;
         }

@@ -8,13 +8,28 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-/** Shared helpers for commands that take an online player name. */
+/**
+ * Shared helpers for commands that take an online player name.
+ * <p>
+ * 需要線上玩家名稱參數的指令共用的工具。
+ */
 public final class PlayerArgs {
 
+    /**
+     * Static members only.
+     * <p>
+     * 只有靜態成員，不可建立實例。
+     */
     private PlayerArgs() {
     }
 
-    /** Suggests online player names that start with what has been typed. */
+    /**
+     * Suggests online player names that start with what has been typed.
+     * <p>
+     * 補全以已輸入文字開頭的線上玩家名稱。
+     *
+     * @return the suggestion provider / 補全提供者
+     */
     public static SuggestionProvider<CommandSourceStack> onlinePlayers() {
         return (ctx, builder) -> {
             String remaining = builder.getRemainingLowerCase();
@@ -27,7 +42,15 @@ public final class PlayerArgs {
         };
     }
 
-    /** Online player with exactly this name, or null after telling the sender. */
+    /**
+     * Finds the online player with exactly this name, telling the sender when there is none.
+     * <p>
+     * 找名稱完全相同的線上玩家；找不到時通知執行者。
+     *
+     * @param sender who receives the "not found" message / 找不到時收到訊息的執行者
+     * @param name the player name / 玩家名稱
+     * @return the player, or {@code null} if not online / 玩家；不在線時為 {@code null}
+     */
     public static Player find(CommandSender sender, String name) {
         Player player = Bukkit.getPlayerExact(name);
         if (player == null) {
@@ -36,7 +59,14 @@ public final class PlayerArgs {
         return player;
     }
 
-    /** The sender as a player, or null after telling a console sender to name a player. */
+    /**
+     * Returns the sender as a player, or tells a console sender to name a player.
+     * <p>
+     * 把執行者當成玩家回傳；執行者是主控台時提示要指定玩家。
+     *
+     * @param sender the command sender / 指令執行者
+     * @return the player, or {@code null} for the console / 玩家；主控台時為 {@code null}
+     */
     public static Player self(CommandSender sender) {
         if (sender instanceof Player player) {
             return player;

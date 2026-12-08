@@ -1,6 +1,6 @@
 # 開發說明
 
-> 最後修改：2026-12-07 ｜ 基於 commit：`05929e7`
+> 最後修改：2026-12-08 ｜ 基於 commit：`f34b317`
 
 ## 目標平台
 - 伺服器：Folia 26.2（測試 core：`folia-26.2-7`）。
@@ -27,6 +27,15 @@
 - 模組自己的設定檔放在 jar 的 `src/main/resources/module/<模組>/`，模組啟用時才複製到資料夾（例如 `module/sellHand/worth.yml`）。
 - 啟動時會把新版本加入的模組 key 補進使用者的 config.yml（`copyDefaults`），新模組一樣預設停用。
 
+## 註解與 Javadoc
+- 所有註解都寫中英雙語：英文在前、繁體中文在後。
+- Javadoc：英文說明 → `<p>` → 中文說明；`@param`、`@return` 寫成「英文 / 中文」。單行的欄位說明可寫成 `/** English. / 中文。 */`。
+- 行內註解：英文一行 `// ...`，下一行中文 `// ...`。
+- 每個類別、建構子、方法（含 private）與欄位都要有 Javadoc；`@Override` 的方法沿用介面的說明。
+- YAML 資源檔（config.yml、paper-plugin.yml、worth.yml）的註解同樣英文一行、中文一行。
+- 檢查：`mvn javadoc:javadoc -Dshow=private -Ddoclint=all` 應該沒有任何警告。
+- server log 與指令的 description 維持英文。
+
 ## 相依
 - VaultUnlockedAPI `2.20`（`provided`，repo `https://repo.codemc.io/repository/creatorfromhell/`）。`paper-plugin.yml` 以選用相依宣告 `Vault`。
 - 只有 sellHand 用到；Vault 相關類別只放在 `VaultPayout`，沒裝 VaultUnlocked 時不會被載入。
@@ -37,6 +46,7 @@
 - 字串參數會當純文字代入（不解析 MiniMessage 標籤），可以直接放玩家輸入；`Component` 參數原樣插入（例如物品名稱 `Component.translatable(...)`）。
 - `PlayerActionModule` 子類固定使用 `<指令>.self`、`<指令>.done`、`<指令>.dead` 三個 key。
 - server log 維持英文，不走 `Messages`。
+- 新增 key 時兩份 Map 都要加；`DefaultTexts` 依模組分段並有註解標示。
 
 ## Folia 執行緒
 - sudo：目標玩家的指令／發言排到目標的 `EntityScheduler`。
@@ -46,18 +56,18 @@
 - nuke 的 TNT 帶 PDC 標記 `essentialslite:nuke`；`EntityExplodeEvent` 清空 `blockList()`，`HangingBreakByEntityEvent` 取消，所以不破壞方塊、展示框與畫。
 
 ## 新增模組
-1. 在 `module/<id>/` 建立實作 `Module` 的類別，`id()` 回傳 config 用的名稱。
+1. 在 `module/<id>/` 建立實作 `Module` 的類別，`id()` 回傳 config 用的名稱；註解與 Javadoc 依上面的雙語規則。
 2. 在 `EssentialsLite#onEnable` 的模組清單加上它。玩家訊息加到 `DefaultTexts`（英文與繁中）。
 3. 在 `config.yml` 的 `modules:` 加上 `<id>: enabled: false`（預設一律停用）。
 4. 指令用 `.requires(src -> src.getSender().hasPermission(...))` 檢查權限，權限名稱 `essentialslite.<功能>`。
-5. 在 `paper-plugin.yml` 宣告權限，並加進 `essentialslite.*` 的 `children`。
+5. 在 `paper-plugin.yml` 宣告權限，並加進 `essentialslite.*` 的 `children`；config.yml 的模組說明寫中英雙語。
 6. 更新 README 的模組表。
 
 改 config 要重啟伺服器才生效（Folia 不支援 plugin reload）。
 
 ## 測試環境
 - 測試伺服器由 ABMPT MCP 管理，instance 名稱 `essentialslite`。
-- 一起部署的插件：ViaVersion、ViaBackwards（讓測試 bot 的舊版客戶端連線）、LuckPerms、VaultUnlocked、FreedomChat、NextEco、EssentialsI18N（資料庫模式，同一個 MySQL，table prefix `essentialsi18n_`）。
+- 一起部署的插件：ViaVersion、ViaBackwards（讓測試 bot 的舊版客戶端連線）、LuckPerms、VaultUnlocked、FreedomChat、NextEco、EssentialsI18N 1.0.0（`storage.type: mysql`，同一個 MySQL，table prefix `essentialsi18n_`；1.0.0 的權限全部預設 false，bot 用 `/lang` 要給 `essentialsi18n.lang`）。
 - 插件只要支援 SQL，一律使用 MySQL（帳號在本機 `reference-only/.env`，不進版控），各插件以 table prefix 區分。
 - 測試 bot 使用 ABMPT-TestDummy MCP（`.mcp.json` 的 `testdummy`），用 `bot-create` 建立 `EssLite_1`、`EssLite_2`；只支援離線登入，因此測試伺服器設定 `online-mode=false`。可讀到系統訊息，指令回覆與權限都能直接驗證。
 - Folia 的主控台不能跑 `clone`、`execute if block` 等跨 region 指令，而且 `effect clear` 不論成功與否都回報 Removed。要檢查世界或玩家狀態時，暫時給 bot 對應的 `minecraft.command.*` 權限，讓 bot 自己執行（例如 `execute if entity @a[nbt=...]`、`fill ... replace air` 看填了幾格）。

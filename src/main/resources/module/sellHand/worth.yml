@@ -1,7 +1,13 @@
 # sellHand module - unit prices for /sell hand
+# sellHand 模組：/sell hand 的物品單價
+#
+# Price of one item. The key is the item ID, e.g. diamond or minecraft:diamond.
 # 每個物品的單價（1 個的價格）。key 是物品 ID，例如 diamond 或 minecraft:diamond。
+# Items not listed here cannot be sold.
 # 沒有列在這裡的物品不能出售。
+# Enchanted, damaged or otherwise special items cannot be sold; custom-named items sell at the normal price.
 # 附魔、有耐久損耗或帶其他特殊資料的物品不能出售；有自訂名稱的物品照原物品價格計算。
+# Restart the server after editing.
 # 修改後需重新啟動伺服器才會生效。
 
 cobblestone: 0.5

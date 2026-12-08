@@ -16,7 +16,7 @@
 - hello 範例模組已於 2026-12-04 移除（使用者要求；也避免與 EssentialsI18N 的 `/hello` 撞名）。
 
 ## 待使用者確認的預設做法（2026-12-01）
-- 權限全部預設 OP；對別人使用要 `.others`（burn、nuke 本來就是對別人，沒有 `.others`）。
+- 這六個模組的權限全部預設 OP（其他模組中只有 sellHand 的 `sell.hand` 預設所有人）；對別人使用要 `.others`（burn、nuke 本來就是對別人，沒有 `.others`）。
 - `/nuke` 必須指定 `<玩家>` 或 `*`（EssentialsX 不帶參數就是全部玩家）。
 - `/heal` 只移除負面效果，保留正面效果（EssentialsX 會全部移除）。
 - `/ice` 與 EssentialsX 相同：凍結值設到最大，幾秒後自然消退。

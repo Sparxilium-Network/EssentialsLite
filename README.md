@@ -1,6 +1,6 @@
 # EssentialsLite
 
-> 最後修改：2026-12-07 ｜ 基於 commit：`05929e7`
+> 最後修改：2026-12-08 ｜ 基於 commit：`f34b317`
 
 Folia 26.2 用的輕量 Essentials 插件（開發中）。
 

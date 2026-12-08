@@ -4,6 +4,7 @@
 |------|------|--------|
 | `decisions/target-platform.md` | 目標 Folia 26.2，用 paper-api 26.2 + folia-supported；Maven 建置 | folia, paper-api, maven, java25 |
 | `decisions/license-and-git.md` | AGPL-3.0 授權；repo 轉成 SHA-256 物件格式（commit hash 已改變） | license, agpl, git, sha256 |
+| `decisions/code-comments.md` | 中英雙語註解與 Javadoc 格式、範圍與檢查方式 | comment, javadoc, bilingual, doclint |
 | `decisions/test-server.md` | essentialslite 測試 instance 設定、部署插件、SQL 一律用 .env MySQL | abmpt, instance, online-mode, secure-profile, mysql, plugins |
 | `decisions/module-system.md` | 模組化架構、現有模組規則、待確認的四項預設做法 | module, config, enabled, commands, permission, sudo, sell, nuke, heal |
 | `decisions/i18n-integration.md` | 接入 EssentialsI18N：選用相依、內建繁中退回 | i18n, essentialsi18n, messages, locale |

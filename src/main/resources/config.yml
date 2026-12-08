@@ -6,37 +6,45 @@
 modules:
   # /sudo <player|*> <command|c:message> - make players run a command or chat
   # permissions: essentialslite.sudo, essentialslite.sudo.all (for *), essentialslite.sudo.exempt (cannot be sudo'd)
+  # 讓玩家執行指令或聊天。權限：sudo、sudo.all（用 *）、sudo.exempt（不能被 sudo）
   sudo:
     enabled: false
 
   # /sell hand [amount] - sell the item in hand; prices in module/sellHand/worth.yml
   # requires VaultUnlocked + an economy plugin; permission: essentialslite.sell.hand
+  # 賣出手上物品，價格在 module/sellHand/worth.yml；需要 VaultUnlocked 與經濟插件。權限：sell.hand
   sellHand:
     enabled: false
 
   # /lightning - strike the block you look at; /lightning <player> - strike a player
   # permissions: essentialslite.lightning, essentialslite.lightning.others
+  # 對準星方塊或指定玩家打雷。權限：lightning、lightning.others
   lightning:
     enabled: false
 
   # /nuke <player|*> - drop TNT on players; this TNT never breaks blocks
   # permission: essentialslite.nuke
+  # 對玩家投下 TNT；這些 TNT 不會破壞方塊。權限：nuke
   nuke:
     enabled: false
 
   # /burn <player> <seconds> - set a player on fire (permission: essentialslite.burn)
+  # 讓玩家著火指定秒數。權限：burn
   burn:
     enabled: false
 
   # /ice [player] - freeze a player (permissions: essentialslite.ice, essentialslite.ice.others)
+  # 冰凍玩家（會自然消退）。權限：ice、ice.others
   ice:
     enabled: false
 
   # /heal [player] - restore health and hunger, remove fire and harmful effects
   # permissions: essentialslite.heal, essentialslite.heal.others
+  # 補滿血量與飽食度、滅火、移除負面效果。權限：heal、heal.others
   heal:
     enabled: false
 
   # /feed [player] - fill hunger (permissions: essentialslite.feed, essentialslite.feed.others)
+  # 補滿飽食度。權限：feed、feed.others
   feed:
     enabled: false
